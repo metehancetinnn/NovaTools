@@ -3,37 +3,37 @@
   <!-- Category pages -->
   <url>
     <loc>https://mc-novatools.com/categories/index.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/finance-tools.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/developer-tools.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/converters.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/security-tools.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/design-tools.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -106,6 +106,7 @@
   </url>
   <url>
     <loc>https://mc-novatools.com/tools/education/pre-post-results/</loc>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

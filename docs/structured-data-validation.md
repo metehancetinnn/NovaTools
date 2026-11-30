@@ -1,6 +1,6 @@
 # Structured Data Graph Validation Report
 
-Generated: 2026-11-28T06:49:52.173Z
+Generated: 2026-11-30T22:07:55.072Z
 
 ## Scope
 

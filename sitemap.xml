@@ -3,7 +3,7 @@
   <!-- Static pages -->
   <url>
     <loc>https://mc-novatools.com/</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://mc-novatools.com/request-tool.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -63,7 +63,7 @@
   </url>
   <url>
     <loc>https://mc-novatools.com/security.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -93,44 +93,44 @@
   </url>
   <url>
     <loc>https://mc-novatools.com/blog/index.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <!-- Category pages -->
   <url>
     <loc>https://mc-novatools.com/categories/index.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/finance-tools.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/developer-tools.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/converters.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/security-tools.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/categories/design-tools.html</loc>
-    <lastmod>2026-11-27T17:56:52+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -203,6 +203,7 @@
   </url>
   <url>
     <loc>https://mc-novatools.com/tools/education/pre-post-results/</loc>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -263,25 +264,25 @@
   <!-- Blog posts -->
   <url>
     <loc>https://mc-novatools.com/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html</loc>
-    <lastmod>2026-06-17T16:51:15+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/blog/articles/lazy-loading-images-implementation-guide-2026.html</loc>
-    <lastmod>2026-06-17T16:51:15+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/blog/articles/rule-of-72-estimate-investment-doubling-time.html</loc>
-    <lastmod>2026-06-17T16:51:15+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mc-novatools.com/blog/articles/understanding-json-web-tokens-structure-security.html</loc>
-    <lastmod>2026-06-17T16:51:15+03:00</lastmod>
+    <lastmod>2026-11-28T09:55:09+03:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

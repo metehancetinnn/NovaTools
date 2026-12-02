@@ -78,13 +78,9 @@ const categoryPages = [
   ['/categories/index.html', '0.8', 'weekly'],
   ['/categories/finance-tools.html', '0.8', 'weekly', 'finance'],
   ['/categories/developer-tools.html', '0.8', 'weekly', 'dev'],
-  ['/categories/text-writing.html', '0.8', 'weekly', 'text'],
   ['/categories/converters.html', '0.8', 'weekly', 'converters'],
   ['/categories/calculator-tools.html', '0.8', 'weekly', 'calculators'],
   ['/categories/security-tools.html', '0.8', 'weekly', 'security'],
-  ['/categories/social-media-tools.html', '0.8', 'weekly', 'social'],
-  ['/categories/productivity-tools.html', '0.8', 'weekly', 'productivity'],
-  ['/categories/data-tools.html', '0.8', 'weekly', 'data'],
   ['/categories/design-tools.html', '0.8', 'weekly', 'design']
   // /tools/{developer,finance}/ are copies of the hubs above that name the hub as
   // canonical (scripts/post-build-fix.mjs), so they are not listed separately.

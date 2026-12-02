@@ -576,10 +576,7 @@ const financeToolSlugs = [
   'live-exchange',
   'stock-lookup',
   'crypto-prices',
-  'cloud-cost',
-  'crypto-tax',
-  'tax',
-  'life-insurance',
+  // cloud-cost, crypto-tax, tax and life-insurance were retired on 2026-12-02 (D-016).
   'retirement',
   'student-loan'
 ];
@@ -924,7 +921,6 @@ const keyFiles = [
   'security.html',
   'admin/index.html',
   'blog/index.html',
-  'tools/finance/tax/index.html',
   ...financeToolSlugs.map((slug) => `finance/${slug}/index.html`),
   'categories/converters.html',
   'categories/finance-tools.html',

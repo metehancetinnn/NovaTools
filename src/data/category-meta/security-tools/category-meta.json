@@ -7,26 +7,18 @@
       "title": "Geliştiriciler için",
       "description": "JWT, UUID ve hash kontrollerinin yanında Supabase RLS ve yetkilendirme risklerini incelemeye yardımcı olur.",
       "tools": [
-        "security/rlsproof",
-        "security/jwt-decoder",
-        "security/uuid-generator"
+        "security/rlsproof"
       ]
     },
     {
       "title": "Site sahipleri için",
       "description": "SSL ve kullanıcı ajanı gibi teknik bilgileri kontrol ederek bakım akışını destekler.",
-      "tools": [
-        "security/ssl-checker",
-        "security/user-agent-parser"
-      ]
+      "tools": []
     },
     {
       "title": "Günlük kullanıcılar için",
       "description": "Güçlü şifre üretme ve şifre gücü kontrolü için pratik başlangıç sağlar.",
-      "tools": [
-        "security/password-generator",
-        "security/password-strength"
-      ]
+      "tools": []
     }
   ],
   "commonTasks": [
@@ -34,21 +26,6 @@
       "name": "Supabase yetkilendirme sınırlarını hızlıca incelemek",
       "description": "Herkese açık GitHub deposunda sınırlı RLS ve yetkilendirme risklerini RLSProof Quick Scan ile kontrol eder.",
       "tool": "security/rlsproof"
-    },
-    {
-      "name": "Security Tools içinde hızlı başlangıç",
-      "description": "En sık kullanılan aracı seçip doğrudan ilgili iş akışına geçmenizi sağlar.",
-      "tool": "security/jwt-decoder"
-    },
-    {
-      "name": "Security Tools çıktısını kontrol etmek",
-      "description": "Sonucu paylaşmadan önce biçim, ölçü veya içerik tutarlılığını gözden geçirmenize yardımcı olur.",
-      "tool": "security/ssl-checker"
-    },
-    {
-      "name": "Alternatif aracı seçmek",
-      "description": "Benzer görevler arasında ihtiyacınıza uygun aracı karşılaştırarak seçmenizi kolaylaştırır.",
-      "tool": "security/password-generator"
     }
   ],
   "decisionTable": [

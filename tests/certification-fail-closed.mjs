@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import './todo-list-source-contract.mjs';
 import './tool-runtime-source-contract.mjs';
 
 const manifest = JSON.parse(readFileSync('tools-manifest.json', 'utf8'));

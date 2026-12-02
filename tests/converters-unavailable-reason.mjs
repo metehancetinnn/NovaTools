@@ -5,7 +5,7 @@
  * uncertified implementation absent from the shipped page).
  */
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import fs, { readFileSync, existsSync } from 'node:fs';
 
 const manifest = JSON.parse(readFileSync('tools-manifest.json', 'utf8'));
 const matrix = JSON.parse(readFileSync('src/data/tool-certification.json', 'utf8'));
@@ -14,7 +14,10 @@ const records = new Map(matrix.records.map((record) => [record.Route, record]));
 const BOILERPLATE = /route remains disabled until implementation/i;
 
 const converters = manifest.tools.filter((tool) => tool.category === 'converters');
-assert.ok(converters.length >= 10, 'converter category must be fully enumerated');
+// Every converter page in src/ must be in the manifest (the currency converter was retired
+// on 2026-12-02, D-016, so the count is no longer a fixed 10).
+const converterPages = fs.readdirSync('src/tools/converters', { withFileTypes: true }).filter((d) => d.isDirectory()).length;
+assert.equal(converters.length, converterPages, 'converter category must be fully enumerated');
 
 let certified = 0;
 let unavailable = 0;

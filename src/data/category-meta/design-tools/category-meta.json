@@ -6,43 +6,26 @@
     {
       "title": "Tasarımcılar için",
       "description": "Logo, mockup ve wireframe gibi hızlı görsel üretim işlerini başlatır.",
-      "tools": [
-        "design/logo-maker",
-        "design/mockup-generator"
-      ]
+      "tools": []
     },
     {
       "title": "Küçük işletmeler için",
       "description": "Fatura, kartvizit ve QR tasarım ihtiyaçlarına pratik başlangıç sağlar.",
       "tools": [
-        "design/invoice-generator",
-        "design/business-card-maker"
+        "design/invoice-generator"
       ]
     },
     {
       "title": "Eğitim ve sunum ekipleri için",
       "description": "Diyagram, zihin haritası ve özgeçmiş taslaklarını hızlıca oluşturur.",
-      "tools": [
-        "design/diagram-maker",
-        "design/mind-map-tool"
-      ]
+      "tools": []
     }
   ],
   "commonTasks": [
     {
-      "name": "Design Tools içinde hızlı başlangıç",
-      "description": "En sık kullanılan aracı seçip doğrudan ilgili iş akışına geçmenizi sağlar.",
-      "tool": "design/logo-maker"
-    },
-    {
       "name": "Design Tools çıktısını kontrol etmek",
       "description": "Sonucu paylaşmadan önce biçim, ölçü veya içerik tutarlılığını gözden geçirmenize yardımcı olur.",
       "tool": "design/invoice-generator"
-    },
-    {
-      "name": "Alternatif aracı seçmek",
-      "description": "Benzer görevler arasında ihtiyacınıza uygun aracı karşılaştırarak seçmenizi kolaylaştırır.",
-      "tool": "design/diagram-maker"
     }
   ],
   "decisionTable": [

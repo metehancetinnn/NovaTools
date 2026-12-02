@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import {
   RETIRED_TOOL_PREFIXES,
   RETIRED_TOOL_ROUTES,
+  PLACEHOLDER_TOOL_PREFIXES,
+  PLACEHOLDER_TOOL_ROUTES,
   isRetiredPath,
   handleRetired
 } from '../src/server/http/retired-routes.mjs';
@@ -13,14 +15,18 @@ for (const path of [
   '/tools/security/share-safe-check/', '/tools/Security/Share-Safe-Check', '/tools/data/file-merger/',
   '/blog/articles/pdf-financial-records', '/blog/articles/pdf-financial-records.html',
   '/blog/articles/edit-pdf-without-adobe-acrobat-free-methods/',
-  '/categories/pdf-tools.html', '/categories/image-tools', '/categories/pdf-tools/'
+  '/categories/pdf-tools.html', '/categories/image-tools', '/categories/pdf-tools/',
+  '/tools/text/word-counter/', '/tools/dev/json-formatter/', '/tools/security/jwt-decoder/', '/tools/finance/tax/',
+  '/tools/converters/currency-converter/', '/categories/data-tools.html', '/categories/text-writing'
 ]) assert.equal(isRetiredPath(path), true, `${path} should be retired`);
 
 for (const path of [
-  '/', '/tools/', '/tools/security/rlsproof/', '/tools/security/jwt-decoder/', '/tools/data/sql-formatter/',
-  '/tools/design/invoice-generator/', '/tools/finance/retirement/', '/tools/pdfx/', '/tools/data/csv-to-jsonx/',
+  '/', '/tools/', '/tools/security/rlsproof/', '/tools/security/rlsproofx/',
+  '/tools/design/invoice-generator/', '/tools/finance/retirement/', '/tools/pdfx/', '/tools/finance/taxes/',
   '/blog/articles/understanding-json-web-tokens-structure-security', '/blog/articles/',
-  '/categories/', '/categories/finance-tools.html', '/categories/security-tools'
+  '/categories/', '/categories/finance-tools.html', '/categories/security-tools',
+  '/tools/dev/geo-compliance-inspector/', '/tools/finance/compound-interest/', '/tools/converters/unit-converter/',
+  '/tools/education/pre-post-results/', '/categories/developer-tools.html'
 ]) assert.equal(isRetiredPath(path), false, `${path} must keep working`);
 
 const next = () => 'static';
@@ -33,18 +39,30 @@ assert.equal(head.status, 410);
 assert.equal(handleRetired({ request: new Request('https://mc-novatools.com/tools/finance/roi-calculator/'), next }), 'static');
 
 // The source of every retired tool is gone (kept in git: archive/file-tools-2026-11-27).
-for (const route of [...RETIRED_TOOL_PREFIXES, ...RETIRED_TOOL_ROUTES]) {
+for (const route of [...RETIRED_TOOL_PREFIXES, ...RETIRED_TOOL_ROUTES, ...PLACEHOLDER_TOOL_PREFIXES, ...PLACEHOLDER_TOOL_ROUTES]) {
   assert.equal(existsSync(`src${route}`), false, `src${route} should be deleted`);
 }
 
-for (const slug of ['pdf-tools', 'image-tools']) assert.equal(existsSync(`categories/${slug}.html`), false);
+for (const slug of ['pdf-tools', 'image-tools', 'data-tools', 'productivity-tools', 'social-media-tools', 'text-writing']) assert.equal(existsSync(`categories/${slug}.html`), false);
 
 // The Functions only run when _routes.json leaves these prefixes in.
 const routes = JSON.parse(readFileSync('public/_routes.json', 'utf8'));
 const excluded = (path) => routes.exclude.some((rule) => rule.endsWith('/*') ? path.startsWith(rule.slice(0, -1)) : path === rule);
-for (const route of [...RETIRED_TOOL_PREFIXES, ...RETIRED_TOOL_ROUTES, '/categories/pdf-tools.html', '/blog/articles/pdf-financial-records']) {
+for (const route of [...RETIRED_TOOL_PREFIXES, ...RETIRED_TOOL_ROUTES, ...PLACEHOLDER_TOOL_PREFIXES, ...PLACEHOLDER_TOOL_ROUTES, '/categories/pdf-tools.html', '/blog/articles/pdf-financial-records']) {
   assert.equal(excluded(route), false, `${route} is excluded from Functions in public/_routes.json`);
 }
 assert.equal(routes.exclude.length + routes.include.length <= 100, true, 'Cloudflare allows at most 100 route rules');
+
+// Every page left is a certified tool: no 'currently unavailable' placeholders ship.
+{
+  const { globSync } = await import('glob');
+  const certified = new Set(JSON.parse(readFileSync('src/data/tool-certification.json', 'utf8')).records
+    .filter((r) => r.CertificationStatus === 'CERTIFIED').map((r) => r.Route));
+  const pages = globSync('src/tools/**/index.html', { posix: true })
+    .map((file) => `/${file.replace(/\\/g, '/').replace(/^src\//, '').replace(/index\.html$/, '')}`)
+    .filter((route) => route !== '/tools/request/');
+  assert.ok(pages.length > 0, 'no tool pages found');
+  for (const route of pages) assert.ok(certified.has(route), `${route} ships but is not certified`);
+}
 
 console.log('retired routes: pass');

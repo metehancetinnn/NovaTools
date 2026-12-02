@@ -155,11 +155,8 @@ document.addEventListener('keydown', (event) => {
 
 const popularTasks = [
   { key: 'prePostResults', label: 'Pre/Post Results', slug: 'education/pre-post-results', icon: 'trending-up' },
-  { key: 'jsonFormatter', label: 'JSON Formatter', slug: 'dev/json-formatter', icon: 'code' },
   { key: 'liveExchange', label: 'Live Exchange', slug: 'finance/live-exchange', icon: 'repeat' },
-  { key: 'textAnalysis', label: 'Text Analysis', slug: 'text/text-analysis', icon: 'type' },
-  { key: 'mortgageCalculator', label: 'Mortgage Calculator', slug: 'finance/mortgage-refinance', icon: 'trending-up' },
-  { key: 'passwordGenerator', label: 'Password Generator', slug: 'security/password-generator', icon: 'shield' }
+  { key: 'mortgageCalculator', label: 'Mortgage Calculator', slug: 'finance/mortgage-refinance', icon: 'trending-up' }
 ];
 
 // The homepage leads with one product: the Pre/Post Results Builder for school
@@ -193,19 +190,11 @@ const categoryPopularTools = {
     { key: 'cryptoPrices', label: 'Crypto Prices', slug: 'finance/crypto-prices' },
     { key: 'stockLookup', label: 'Stock Lookup', slug: 'finance/stock-lookup' }
   ],
-  'text-writing': [
-    { key: 'textAnalysis', label: 'Text Analysis', slug: 'text/text-analysis' },
-    { key: 'textSummarizer', label: 'Text Summarizer', slug: 'text/text-summarizer' },
-    { key: 'simpleTranslator', label: 'Simple Translator', slug: 'text/simple-translator' }
-  ],
   'developer-tools': [
-    { key: 'jsonFormatter', label: 'JSON Formatter', slug: 'dev/json-formatter' },
-    { key: 'regexTester', label: 'Regex Tester', slug: 'dev/regex-tester' },
-    { key: 'base64Converter', label: 'Base64 Converter', slug: 'dev/base64-converter' }
+    { key: 'geoInspector', label: 'GEO & Schema Inspector', slug: 'dev/geo-compliance-inspector' }
   ],
   converters: [
     { key: 'unitConverter', label: 'Unit Converter', slug: 'converters/unit-converter' },
-    { key: 'currencyConverter', label: 'Currency Converter', slug: 'converters/currency-converter' },
     { key: 'timezone', label: 'Time Zone', slug: 'converters/timezone-converter' }
   ],
   'calculator-tools': [
@@ -214,28 +203,10 @@ const categoryPopularTools = {
     { key: 'percentage', label: 'Percentage', slug: 'converters/percentage-calculator' }
   ],
   'security-tools': [
-    { key: 'passwordGenerator', label: 'Password Generator', slug: 'security/password-generator' },
-    { key: 'hashGenerator', label: 'Hash Generator', slug: 'security/hash-generator' },
-    { key: 'uuidGenerator', label: 'UUID Generator', slug: 'security/uuid-generator' }
-  ],
-  'social-media-tools': [
-    { key: 'utmBuilder', label: 'UTM Builder', slug: 'social/utm-builder' },
-    { key: 'hashtagGenerator', label: 'Hashtag Generator', slug: 'social/hashtag-generator' }
-  ],
-  'productivity-tools': [
-    { key: 'pomodoro', label: 'Pomodoro', slug: 'productivity/pomodoro-timer' },
-    { key: 'todoList', label: 'Todo List', slug: 'productivity/todo-list' },
-    { key: 'notes', label: 'Notes', slug: 'productivity/notes' }
-  ],
-  'data-tools': [
-    { key: 'sqlFormatter', label: 'SQL Formatter', slug: 'data/sql-formatter' },
-    { key: 'chartBuilder', label: 'Chart Builder', slug: 'data/chart-builder' },
-    { key: 'weatherLookup', label: 'Weather Lookup', slug: 'data/weather-lookup' }
+    { key: 'rlsproof', label: 'RLSProof', slug: 'security/rlsproof' }
   ],
   'design-tools': [
-    { key: 'logoMaker', label: 'Logo Maker', slug: 'design/logo-maker' },
-    { key: 'invoice', label: 'Invoice', slug: 'design/invoice-generator' },
-    { key: 'qrDesigner', label: 'QR Designer', slug: 'design/qr-code-designer' }
+    { key: 'invoice', label: 'Invoice', slug: 'design/invoice-generator' }
   ]
 };
 

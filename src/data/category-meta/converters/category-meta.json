@@ -15,7 +15,6 @@
       "title": "Seyahat ve iş kullanıcıları için",
       "description": "Para birimi ve saat dilimi dönüşümlerini hızlı kontrol etmeye yardımcı olur.",
       "tools": [
-        "converters/currency-converter",
         "converters/timezone-converter"
       ]
     },
@@ -33,11 +32,6 @@
       "name": "Converters içinde hızlı başlangıç",
       "description": "En sık kullanılan aracı seçip doğrudan ilgili iş akışına geçmenizi sağlar.",
       "tool": "converters/unit-converter"
-    },
-    {
-      "name": "Converters çıktısını kontrol etmek",
-      "description": "Sonucu paylaşmadan önce biçim, ölçü veya içerik tutarlılığını gözden geçirmenize yardımcı olur.",
-      "tool": "converters/currency-converter"
     },
     {
       "name": "Alternatif aracı seçmek",

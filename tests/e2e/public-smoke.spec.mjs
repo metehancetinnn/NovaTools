@@ -4,7 +4,7 @@ const routes = [
   ['home', '/'],
   ['pricing', '/pricing/'],
   ['pre/post results', '/tools/education/pre-post-results/'],
-  ['developer', '/tools/dev/json-formatter/'],
+  ['developer', '/tools/dev/geo-compliance-inspector/'],
   ['finance', '/tools/finance/compound-interest/']
 ];
 
@@ -68,7 +68,7 @@ test('homepage search never exposes source-only tool routes', async ({ page }) =
 
 for (const [name, route] of [
   ['home', '/'],
-  ['json formatter', '/tools/dev/json-formatter/'],
+  ['rlsproof', '/tools/security/rlsproof/'],
   ['pre/post results', '/tools/education/pre-post-results/']
 ]) {
   test(`${name} remains readable and visual in light mode`, async ({ page }) => {
@@ -115,11 +115,13 @@ for (const [name, route] of [
   });
 }
 
-test('an uncertified tool fails closed', async ({ page }) => {
-  const response = await page.goto('/tools/text/text-summarizer/', { waitUntil: 'domcontentloaded' });
-  expect(response?.ok()).toBeTruthy();
-  await expect(page.getByRole('heading', { name: 'This tool is currently unavailable' })).toBeVisible();
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,nofollow');
+// Uncertified placeholder pages were removed on 2026-12-02 (410 Gone in production,
+// src/server/http/retired-routes.mjs), so the build must not ship them at all.
+test('retired placeholder tools are not in the build', async ({ page }) => {
+  for (const route of ['/tools/text/text-summarizer/', '/tools/dev/json-formatter/', '/categories/data-tools.html']) {
+    const response = await page.request.get(route);
+    expect(response.status(), route).toBe(404);
+  }
 });
 
 test('homepage exposes a keyboard-focusable primary control', async ({ page }) => {
@@ -133,11 +135,3 @@ test('homepage exposes a keyboard-focusable primary control', async ({ page }) =
   expect(['A', 'BUTTON', 'INPUT', 'SELECT', 'TEXTAREA']).toContain(focused);
 });
 
-test('an empty category fails closed for search indexing', async ({ page }) => {
-  // data-tools.html has zero certified tools as of this writing. developer-tools.html
-  // used to be the fixture for this, but it stopped being empty once the GEO & Schema
-  // Compliance Inspector shipped as the category's first certified tool — pick whichever
-  // category is still genuinely empty rather than re-pointing this at another tool launch.
-  await page.goto('/categories/data-tools.html');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/i);
-});

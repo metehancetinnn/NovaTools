@@ -29,13 +29,6 @@
       "description": "Calculate mortgage refinance savings",
       "url": "/tools/finance/mortgage-refinance/",
       "icons": [{ "src": "/icons/finance-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Life Insurance",
-      "short_name": "Insurance",
-      "description": "Estimate life insurance payouts",
-      "url": "/tools/finance/life-insurance/",
-      "icons": [{ "src": "/icons/finance-192.png", "sizes": "192x192" }]
     }
   ],
   

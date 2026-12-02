@@ -1,49 +1,29 @@
 const CATEGORY_CONFIG = {
   finance: {
     label: 'Finance tools', route: '/categories/finance-tools.html', guide: '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html',
-    tools: [['Live exchange', '/tools/finance/live-exchange/'], ['Compound interest', '/tools/finance/compound-interest/'], ['Cloud cost', '/tools/finance/cloud-cost/']],
+    tools: [['Live exchange', '/tools/finance/live-exchange/'], ['Compound interest', '/tools/finance/compound-interest/'] ],
     helper: 'Treat outputs as estimates, keep assumptions visible and verify important decisions with source records.'
   },
   dev: {
     label: 'Developer tools', route: '/categories/developer-tools.html', guide: '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html',
-    tools: [['JSON formatter', '/tools/dev/json-formatter/'], ['Regex tester', '/tools/dev/regex-tester/'], ['Base64 converter', '/tools/dev/base64-converter/']],
+    tools: [],
     helper: 'Format or validate copied snippets before sharing, committing or pasting into another system.'
-  },
-  text: {
-    label: 'Text & writing tools', route: '/categories/text-writing.html', guide: '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html',
-    tools: [['Word counter', '/tools/text/word-counter/'], ['Text diff', '/tools/text/text-diff/'], ['Text to slug', '/tools/text/text-to-slug/']],
-    helper: 'Check length, formatting, readability and revision differences before publishing text.'
   },
   converters: {
     label: 'Converters', route: '/categories/converters.html', guide: '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html',
-    tools: [['Unit converter', '/tools/converters/unit-converter/'], ['Currency converter', '/tools/converters/currency-converter/'], ['Timezone converter', '/tools/converters/timezone-converter/']],
+    tools: [['Unit converter', '/tools/converters/unit-converter/'], ['Timezone converter', '/tools/converters/timezone-converter/']],
     helper: 'Confirm units, assumptions and destination format before using converted values in a plan.'
-  },
-  data: {
-    label: 'Data tools', route: '/categories/data-tools.html', guide: '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html',
-    tools: [['SQL formatter', '/tools/data/sql-formatter/'], ['vCard generator', '/tools/data/vcf-generator/'], ['Chart builder', '/tools/data/chart-builder/']],
-    helper: 'Validate structure, headers and sample rows before importing or handing off data.'
   },
   design: {
     label: 'Design tools', route: '/categories/design-tools.html', guide: '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html',
-    tools: [['Logo maker', '/tools/design/logo-maker/'], ['QR designer', '/tools/design/qr-code-designer/'], ['Invoice generator', '/tools/design/invoice-generator/']],
+    tools: [['Invoice generator', '/tools/design/invoice-generator/']],
     helper: 'Review visual hierarchy, export format and small-screen readability before publishing assets.'
-  },
-  productivity: {
-    label: 'Productivity tools', route: '/categories/productivity-tools.html', guide: '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html',
-    tools: [['Pomodoro timer', '/tools/productivity/pomodoro-timer/'], ['Todo list', '/tools/productivity/todo-list/'], ['Notes', '/tools/productivity/notes/']],
-    helper: 'Keep the workflow lightweight: capture the task, run the session and review the next action.'
   },
   security: {
     label: 'Security tools', route: '/categories/security-tools.html', guide: '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html',
-    tools: [['Password generator', '/tools/security/password-generator/'], ['Hash generator', '/tools/security/hash-generator/'], ['JWT decoder', '/tools/security/jwt-decoder/']],
+    tools: [],
     helper: 'Use security utilities for inspection and preparation; do not treat decoded or generated values as verified authorization.'
   },
-  social: {
-    label: 'Social media tools', route: '/categories/social-media-tools.html', guide: '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html',
-    tools: [['UTM builder', '/tools/social/utm-builder/'], ['Hashtag generator', '/tools/social/hashtag-generator/']],
-    helper: 'Check campaign naming, visual size and platform context before publishing social assets.'
-  }
 };
 
 const DEFAULT_CONFIG = {

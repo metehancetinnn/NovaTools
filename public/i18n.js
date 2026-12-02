@@ -874,29 +874,8 @@
     const categoryRoute = `/categories/${categoryRoutes[category] || 'index'}.html`;
     const guideRoute = guideByCategory[category] || '/blog/articles/browser-based-tools-vs-desktop-software-privacy-comparison.html';
     const workflowByCategory = {
-      dev: [
-        ['Format code', '/tools/dev/code-formatter/'], ['Validate JSON', '/tools/dev/json-validator/'], ['Minify CSS', '/tools/dev/css-minifier/']
-      ],
       finance: [
-        ['Compare scenarios', '/tools/finance/compound-interest/'], ['Check affordability', '/tools/finance/mortgage-refinance/'], ['Track expenses', '/tools/productivity/expense-tracker/']
-      ],
-      text: [
-        ['Clean case', '/tools/text/case-converter/'], ['Check length', '/tools/text/character-counter/'], ['Compare versions', '/tools/text/text-diff/']
-      ],
-      data: [
-        ['Format SQL', '/tools/data/sql-formatter/'], ['Create a vCard', '/tools/data/vcf-generator/'], ['Build a chart', '/tools/data/chart-builder/']
-      ],
-      design: [
-        ['Create a logo', '/tools/design/logo-maker/'], ['Build a business card', '/tools/design/business-card-maker/'], ['Generate a QR code', '/tools/design/qr-code-designer/']
-      ],
-      productivity: [
-        ['Capture notes', '/tools/productivity/notes/'], ['Plan tasks', '/tools/productivity/kanban-board/'], ['Focus', '/tools/productivity/pomodoro-timer/']
-      ],
-      security: [
-        ['Generate a password', '/tools/security/password-generator/'], ['Check strength', '/tools/security/password-strength/'], ['Create a hash', '/tools/security/hash-generator/']
-      ],
-      social: [
-        ['Build a UTM link', '/tools/social/utm-builder/'], ['Generate hashtags', '/tools/social/hashtag-generator/']
+        ['Compare scenarios', '/tools/finance/compound-interest/'], ['Check affordability', '/tools/finance/mortgage-refinance/'] 
       ],
       converters: [
         ['Convert units', '/tools/converters/unit-converter/'], ['Calculate percentage', '/tools/converters/percentage-calculator/'], ['Convert number base', '/tools/converters/number-base-converter/']

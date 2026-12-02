@@ -42,10 +42,42 @@ export const RETIRED_TOOL_ROUTES = Object.freeze([
   '/tools/social/youtube-thumbnail/'
 ]);
 
-/** Category hubs that only listed retired tools. */
+/**
+ * 2026-12-02 (decision D-016): tool pages that never passed certification.
+ * They only showed "This tool is currently unavailable" behind noindex, so they
+ * are retired too. Whole categories where no tool was certified go as prefixes.
+ */
+export const PLACEHOLDER_TOOL_PREFIXES = Object.freeze([
+  '/tools/data/',
+  '/tools/news/',
+  '/tools/productivity/',
+  '/tools/religious/',
+  '/tools/social/',
+  '/tools/text/'
+]);
+
+export const PLACEHOLDER_TOOL_ROUTES = Object.freeze([
+  '/tools/converters/currency-converter/',
+  ...['barcode-generator', 'business-card-maker', 'diagram-maker', 'logo-maker', 'mind-map-tool',
+    'qr-code-designer', 'resume-builder', 'wireframe-tool'].map((slug) => `/tools/design/${slug}/`),
+  ...['base64-converter', 'code-formatter', 'color-converter', 'css-minifier', 'html-to-markdown',
+    'js-minifier', 'json-formatter', 'json-validator', 'lorem-generator', 'markdown-to-html',
+    'meta-tag-generator', 'regex-tester', 'robots-txt-generator', 'schema-markup-generator',
+    'sitemap-generator', 'url-encoder', 'xml-formatter'].map((slug) => `/tools/dev/${slug}/`),
+  ...['cloud-cost', 'crypto-tax', 'life-insurance', 'tax'].map((slug) => `/tools/finance/${slug}/`),
+  ...['ad-blocker-tester', 'encrypt-decrypt', 'hash-generator', 'ip-lookup', 'jwt-decoder',
+    'password-generator', 'password-strength', 'ssl-checker', 'user-agent-parser',
+    'uuid-generator'].map((slug) => `/tools/security/${slug}/`)
+]);
+
+/** Category hubs that only listed retired tools, or no certified tool at all. */
 export const RETIRED_CATEGORY_ROUTES = Object.freeze([
   '/categories/image-tools/',
-  '/categories/pdf-tools/'
+  '/categories/pdf-tools/',
+  '/categories/data-tools/',
+  '/categories/productivity-tools/',
+  '/categories/social-media-tools/',
+  '/categories/text-writing/'
 ]);
 
 /** Published blog articles whose subject was a retired tool. */
@@ -66,6 +98,8 @@ export function isRetiredPath(pathname) {
   const path = normalize(pathname);
   if (RETIRED_TOOL_PREFIXES.some((prefix) => path.startsWith(prefix))) return true;
   if (RETIRED_TOOL_ROUTES.some((route) => path.startsWith(route))) return true;
+  if (PLACEHOLDER_TOOL_PREFIXES.some((prefix) => path.startsWith(prefix))) return true;
+  if (PLACEHOLDER_TOOL_ROUTES.some((route) => path.startsWith(route))) return true;
   if (RETIRED_CATEGORY_ROUTES.includes(path)) return true;
   const article = path.match(/^\/blog\/articles\/([^/]+)\/$/);
   return Boolean(article && RETIRED_ARTICLE_SLUGS.includes(article[1]));
@@ -76,7 +110,7 @@ const GONE_HTML = `<!doctype html>
 <meta name="robots" content="noindex"><title>This page has been retired | MC NovaTools</title>
 <style>body{font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1rem;color:#1f2937;background:#fff}a{color:#1d4ed8}</style>
 </head><body><main><h1>This page has been retired</h1>
-<p>MC NovaTools no longer offers its PDF, image and file-processing tools. This page was removed on purpose and is not coming back.</p>
+<p>MC NovaTools removed this page on purpose: the tool was retired or never finished, and it is not coming back.</p>
 <p><a href="/">Go to the home page</a></p></main></body></html>`;
 
 export function goneResponse(method = 'GET') {

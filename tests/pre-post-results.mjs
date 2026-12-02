@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { isNonMonetizablePath } from '../src/core/ads/adsense-config.mjs';
 import {
   parseTable,
   findIdentifyingColumns,
@@ -173,9 +174,24 @@ const sample = analyze(parseTable(SAMPLE_PRE), parseTable(SAMPLE_POST), {
 assert.ok(sample.counts.matched >= 10);
 assert.deepEqual(findIdentifyingColumns(parseTable(SAMPLE_PRE)), []);
 
+// Duplicate student codes must emit an explicit warning instead of silently overwriting rows.
+{
+  const dupPre = parseTable('Code,Q1\nA1,2\na1,3\nA2,4');
+  const dupPost = parseTable('Code,Q1\nA1,5\nA2,5');
+  const dupResult = analyze(dupPre, dupPost, {
+    idColumn: 'Code',
+    items: [{ column: 'Q1', objective: 'Obj', type: 'likert', scaleMax: 5, agreeAt: 4 }]
+  });
+  assert.ok(dupResult.warnings.some((w) => w.code === 'duplicate-ids'));
+}
+
 // --- the page: local-only, honest scope ---
 const page = readFileSync('src/tools/education/pre-post-results/index.html', 'utf8');
 const app = readFileSync('src/tools/education/pre-post-results/pre-post-app.mjs', 'utf8');
+assert.equal(isNonMonetizablePath('/tools/education/pre-post-results/'), true, 'pre-post-results must stay excluded from AdSense runtime');
+assert.equal(isNonMonetizablePath('/tr/tools/education/pre-post-results'), true, 'localized pre-post-results must stay excluded from AdSense runtime');
+assert.equal(isNonMonetizablePath('/tools/security/rlsproof/'), true, 'rlsproof must stay excluded from AdSense runtime');
+assert.equal(isNonMonetizablePath('/tools/finance/compound-interest/'), false, 'eligible certified tools must not be blocked');
 assert.doesNotMatch(app, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage/, 'answers must never leave the page or persist silently');
 assert.match(page, /never leave/i);
 assert.match(page, /not a (?:diagnostic|clinical)/i);

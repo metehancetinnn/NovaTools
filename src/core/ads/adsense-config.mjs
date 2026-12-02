@@ -26,12 +26,14 @@ const ADSENSE_CONFIG = {
 };
 
 // Pages in this list are intentionally excluded from monetization until their
-// public product contract is truthful and production-grade. Keep this list in
-// sync with sitemap exclusions and Cloudflare X-Robots-Tag rules.
+// public product contract is truthful and eligible (including D-014 legal hold).
+// Keep this list in sync with sitemap/certification exclusions and X-Robots-Tag rules.
 const NON_MONETIZABLE_PATH_PREFIXES = Object.freeze([
   '/tools/news/summarizer/',
   '/tools/religious/islamic-calendar/',
-  '/tools/social/url-shortener/'
+  '/tools/social/url-shortener/',
+  '/tools/education/pre-post-results/',
+  '/tools/security/rlsproof/'
 ]);
 
 const CONSENT_EVENT_NAMES = ['novatools:consent-updated', 'mc-novatools:consent-updated', 'cookieConsentChanged'];
@@ -54,8 +56,10 @@ export function initAdSense() {
   deferAdSenseLoad();
 }
 
-function isNonMonetizablePath(pathname = window.location.pathname) {
-  const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
+export function isNonMonetizablePath(pathname = window.location.pathname) {
+  const cleanPath = String(pathname || '/').split(/[?#]/)[0];
+  const withoutLocale = cleanPath.replace(/^\/(?:en|tr|ar)(?=\/)/i, '');
+  const normalized = withoutLocale.endsWith('/') ? withoutLocale : `${withoutLocale}/`;
   return NON_MONETIZABLE_PATH_PREFIXES.some((prefix) => normalized.startsWith(prefix));
 }
 

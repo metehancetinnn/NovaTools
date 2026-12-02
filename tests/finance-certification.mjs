@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const certification = JSON.parse(readFileSync('src/data/tool-certification.json', 'utf8'));
 const records = certification.records.filter((record) => record.Category === 'finance');
@@ -11,7 +11,10 @@ const compoundHtml = readFileSync('src/tools/finance/compound-interest/index.htm
 const sitemapSource = readFileSync('scripts/generate-localized-sitemap.mjs', 'utf8');
 const adsSource = readFileSync('src/core/ads/adsense-config.mjs', 'utf8');
 
-assert.equal(records.length, 12, 'Finance certification must account for all 12 public finance routes.');
+// Every finance page in src/ needs a certification record. The tax, crypto-tax, cloud-cost and
+// life-insurance placeholders were retired on 2026-12-02 (D-016), so this is no longer a fixed 12.
+const financePages = readdirSync('src/tools/finance', { withFileTypes: true }).filter((d) => d.isDirectory()).length;
+assert.equal(records.length, financePages, `Finance certification must account for all ${financePages} public finance routes.`);
 assert.equal(new Set(records.map((record) => record.Route)).size, records.length, 'Finance certification routes must be unique.');
 
 const allowedStatuses = new Set(['CERTIFIED', 'NOINDEX_PENDING_FIX', 'UNAVAILABLE', 'REMOVE']);

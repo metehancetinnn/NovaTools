@@ -14,10 +14,7 @@
     {
       "title": "Küçük işletmeler için",
       "description": "Bulut maliyeti ve temel finans tahminlerini hızlıca görselleştirir.",
-      "tools": [
-        "finance/cloud-cost",
-        "finance/tax"
-      ]
+      "tools": []
     },
     {
       "title": "Öğrenciler için",
@@ -33,11 +30,6 @@
       "name": "Finance Tools içinde hızlı başlangıç",
       "description": "En sık kullanılan aracı seçip doğrudan ilgili iş akışına geçmenizi sağlar.",
       "tool": "finance/mortgage-refinance"
-    },
-    {
-      "name": "Finance Tools çıktısını kontrol etmek",
-      "description": "Sonucu paylaşmadan önce biçim, ölçü veya içerik tutarlılığını gözden geçirmenize yardımcı olur.",
-      "tool": "finance/cloud-cost"
     },
     {
       "name": "Alternatif aracı seçmek",

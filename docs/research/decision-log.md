@@ -151,3 +151,22 @@ and clarified the credential. D-011..D-015 supersede them where they conflict.
 - Also fixed now (pre-existing defects found while verifying): the build replaced
   every tool page's meta description with generated text ending "route qgq."; the
   tool-page enhancer overwrote buttons' visible names with their ids (WCAG 2.5.3).
+
+## D-016 — Retire uncertified placeholder pages and empty hubs (2026-12-02)
+- **Owner decision:** "Evet, bu PR'da kaldır" (2026-11-30) after being told the site still
+  carried 71 noindex "This tool is currently unavailable" pages and empty hubs. PR #289 had
+  already auto-merged, so the work went to a new branch, `feat/remove-placeholder-pages`.
+- **Evidence:** 92 tool pages, 21 certified; live check 2026-12-02 showed sampled
+  uncertified pages answering 200 with noindex and the unavailable notice.
+- **Done:** 73 uncertified tool pages (all of /tools/{data,news,productivity,religious,social,text}/
+  plus 31 in converters, design, dev, finance and security) and the Data, Productivity, Social
+  and Text hubs answer **410** (`PLACEHOLDER_*` lists in `src/server/http/retired-routes.mjs`).
+  86 unpublished article sources, 75 unpublished Markdown translations, 3 dead legacy guide
+  pages and 75 unpublished blog-data entries were deleted (none were reachable: they 404'd).
+  Every remaining tool page is certified (enforced by `tests/retired-routes.mjs`).
+- **Kept:** the 21 certified tools, 7 hubs that still list a certified tool, the 4 published
+  articles, `/tools/request/` (the request form). Shared calculator modules in
+  `src/tools/finance/*.mjs` stay (registered by `src/app.mjs`).
+- **Not done (flagged):** `content/blog-outlines.json` is a backlog of machine-planned future
+  articles (8 left after filtering). It conflicts with "no mass-produced pages"; removing it
+  touches the image generator and CI gates, so it is proposed as a separate change.

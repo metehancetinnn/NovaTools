@@ -6,13 +6,9 @@ import { publicCertifiedTools } from '../data/public-tools.mjs';
 const CATEGORY_ROUTES = {
   finance: '/categories/finance-tools.html',
   dev: '/categories/developer-tools.html',
-  text: '/categories/text-writing.html',
   converters: '/categories/converters.html',
-  data: '/categories/data-tools.html',
   design: '/categories/design-tools.html',
-  productivity: '/categories/productivity-tools.html',
   security: '/categories/security-tools.html',
-  social: '/categories/social-media-tools.html'
 };
 
 function escapeHtml(value) {

@@ -43,24 +43,6 @@ export const categories = [
     }
   },
   {
-    slug: 'text-writing',
-    name: 'Text & Writing',
-    shortName: 'Text',
-    description: 'Word counter, case converter, text diff, Lorem ipsum generator and other writing utilities.',
-    shortDescription: 'Writing and text utilities',
-    icon: 'type',
-    color: '#3B82F6',
-    gradient: 'from-blue-500/20 to-cyan-500/20',
-    featured: true,
-    toolCount: 0,
-    tags: ['text', 'word', 'count', 'convert', 'write'],
-    meta: {
-      title: 'Free Text Tools - Word Counter, Converter | NovaTools',
-      description: 'Free writing tools: word counter, case converter, text diff checker, Lorem ipsum generator. Perfect for writers and students.',
-      keywords: 'word counter, case converter, text diff, lorem ipsum'
-    }
-  },
-  {
     slug: 'developer-tools',
     name: 'Developer Tools',
     shortName: 'Dev',
@@ -130,60 +112,6 @@ export const categories = [
       title: 'Free Security Tools - Password, Hash, Encrypt | NovaTools',
       description: 'Free security tools: password generator, hash generator, UUID generator, encryption. Keep your data safe.',
       keywords: 'password generator, hash generator, uuid, encryption tools'
-    }
-  },
-  {
-    slug: 'social-media-tools',
-    name: 'Social Media',
-    shortName: 'Social',
-    description: 'YouTube thumbnail downloader, Instagram photo downloader, hashtag generator and social tools.',
-    shortDescription: 'Tools for social platforms',
-    icon: 'share-2',
-    color: '#F97316',
-    gradient: 'from-orange-500/20 to-red-500/20',
-    featured: false,
-    toolCount: 0,
-    tags: ['social', 'youtube', 'instagram', 'download', 'hashtag'],
-    meta: {
-      title: 'Free Social Media Tools - YouTube, Instagram | NovaTools',
-      description: 'Free social media tools: YouTube thumbnail downloader, Instagram photo downloader, hashtag generator.',
-      keywords: 'youtube downloader, instagram downloader, hashtag generator'
-    }
-  },
-  {
-    slug: 'productivity-tools',
-    name: 'Productivity',
-    shortName: 'Productivity',
-    description: 'Todo lists, notes, Pomodoro timer, habit tracker and productivity utilities.',
-    shortDescription: 'Boost your productivity',
-    icon: 'zap',
-    color: '#84CC16',
-    gradient: 'from-lime-500/20 to-green-500/20',
-    featured: false,
-    toolCount: 0,
-    tags: ['productivity', 'timer', 'todo', 'notes', 'tracker'],
-    meta: {
-      title: 'Free Productivity Tools - Timer, Todo, Notes | NovaTools',
-      description: 'Free productivity tools: Pomodoro timer, todo lists, notes, habit tracker. Get more done.',
-      keywords: 'pomodoro timer, todo list, habit tracker, productivity'
-    }
-  },
-  {
-    slug: 'data-tools',
-    name: 'Data Tools',
-    shortName: 'Data',
-    description: 'CSV to JSON, JSON to CSV, SQL formatter, file organizers and data manipulation tools.',
-    shortDescription: 'Work with data',
-    icon: 'database',
-    color: '#14B8A6',
-    gradient: 'from-teal-500/20 to-emerald-500/20',
-    featured: false,
-    toolCount: 0,
-    tags: ['data', 'csv', 'json', 'sql', 'file'],
-    meta: {
-      title: 'Free Data Tools - CSV, JSON, SQL | NovaTools',
-      description: 'Free data tools: CSV to JSON converter, SQL formatter, file organizers. Work smarter with data.',
-      keywords: 'csv to json, sql formatter, data converter, file organizer'
     }
   },
   {

@@ -167,11 +167,19 @@ function summarise(scores) {
 
 function indexRows(table, idIndex) {
   const map = new Map();
+  const duplicates = [];
+  const seenDuplicates = new Set();
   for (const row of table.rows) {
     const id = String(row[idIndex] ?? '').trim();
-    if (id) map.set(id.toLowerCase(), { id, row });
+    if (!id) continue;
+    const key = id.toLowerCase();
+    if (map.has(key) && !seenDuplicates.has(key)) {
+      seenDuplicates.add(key);
+      duplicates.push(id);
+    }
+    map.set(key, { id, row });
   }
-  return map;
+  return { map, duplicates };
 }
 
 /**
@@ -193,8 +201,8 @@ export function analyze(pre, post, config) {
     }
   }
 
-  const preRows = indexRows(pre, preId);
-  const postRows = indexRows(post, postId);
+  const { map: preRows, duplicates: preDuplicates } = indexRows(pre, preId);
+  const { map: postRows, duplicates: postDuplicates } = indexRows(post, postId);
   const matchedKeys = [...preRows.keys()].filter((key) => postRows.has(key));
   const preOnly = [...preRows.keys()].filter((key) => !postRows.has(key)).map((key) => preRows.get(key).id);
   const postOnly = [...postRows.keys()].filter((key) => !preRows.has(key)).map((key) => postRows.get(key).id);
@@ -258,6 +266,15 @@ export function analyze(pre, post, config) {
   const warnings = [];
   for (const objective of objectives.filter((o) => o.items === 0)) {
     warnings.push({ code: 'objective-without-items', message: `No question measures the objective "${objective.objective}".` });
+  }
+  if (preDuplicates.length || postDuplicates.length) {
+    const parts = [];
+    if (preDuplicates.length) parts.push(`${preDuplicates.length} in before (${preDuplicates.slice(0, 3).join(', ')})`);
+    if (postDuplicates.length) parts.push(`${postDuplicates.length} in after (${postDuplicates.slice(0, 3).join(', ')})`);
+    warnings.push({
+      code: 'duplicate-ids',
+      message: `Duplicate student code(s) found: ${parts.join('; ')}. Only the last row for each repeated code was used.`
+    });
   }
   if (matchedOnly && (preOnly.length || postOnly.length)) {
     warnings.push({

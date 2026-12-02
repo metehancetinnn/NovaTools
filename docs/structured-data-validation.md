@@ -1,25 +1,25 @@
 # Structured Data Graph Validation Report
 
-Generated: 2026-11-28T06:49:52.173Z
+Generated: 2026-12-02T16:43:33.739Z
 
 ## Scope
 
-- HTML files scanned: 336
-- HTML files with JSON-LD: 218
-- Unique @id definitions: 793
+- HTML files scanned: 174
+- HTML files with JSON-LD: 74
+- Unique @id definitions: 233
 
 ## Type summary
 
-- CollectionPage: 20
-- FAQPage: 178
-- HowTo: 178
-- ItemList: 20
+- CollectionPage: 12
+- FAQPage: 42
+- HowTo: 42
+- ItemList: 12
 - Organization: 5
 - Person: 3
 - ProfilePage: 6
-- SoftwareApplication: 180
+- SoftwareApplication: 44
 - TechArticle: 12
-- WebPage: 192
+- WebPage: 56
 - WebSite: 2
 
 ## @id consistency

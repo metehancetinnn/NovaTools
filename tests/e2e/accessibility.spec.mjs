@@ -108,7 +108,7 @@ for (const [name, route] of routes) {
 
 for (const [name, route] of [
   ['home', '/'],
-  ['json formatter', '/tools/dev/json-formatter/'],
+  ['rlsproof', '/tools/security/rlsproof/'],
   ['pre/post results', '/tools/education/pre-post-results/']
 ]) {
   test(`${name} light theme has no WCAG color contrast failures`, async ({ page }) => {

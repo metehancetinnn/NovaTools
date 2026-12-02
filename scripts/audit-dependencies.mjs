@@ -1,14 +1,28 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 
 function runAudit(extraArgs = []) {
-  const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-  const result = spawnSync(npmCommand, ['audit', '--json', ...extraArgs], {
+  const npmCli = path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
+  const command = existsSync(npmCli)
+    ? process.execPath
+    : (process.platform === 'win32' ? 'cmd.exe' : 'npm');
+  const args = existsSync(npmCli)
+    ? [npmCli, 'audit', '--json', ...extraArgs]
+    : (process.platform === 'win32'
+      ? ['/d', '/s', '/c', 'npm.cmd', 'audit', '--json', ...extraArgs]
+      : ['audit', '--json', ...extraArgs]);
+
+  const result = spawnSync(command, args, {
     cwd: process.cwd(),
     encoding: 'utf8',
     maxBuffer: 20 * 1024 * 1024
   });
 
+  if (result.error) {
+    throw new Error(`npm audit failed to spawn: ${result.error.message}`);
+  }
   const raw = (result.stdout || result.stderr || '').trim();
   if (!raw) throw new Error('npm audit returned no JSON output');
 

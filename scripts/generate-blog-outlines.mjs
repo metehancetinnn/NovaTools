@@ -474,7 +474,10 @@ function validateDataset(dataset) {
     (article.relatedToolLinks || []).forEach((href) => {
       if (!routeExists(href)) failures.push(`${prefix}: related tool route is missing: ${href}`);
     });
-    if (!Array.isArray(article.relatedArticleLinks) || article.relatedArticleLinks.length < 3) failures.push(`${prefix}: needs at least 3 related article links.`);
+    // Link to every related outline that exists, up to 3. Since the 2026-12-02 clean-up the
+    // plan has fewer outlines per cluster and no standalone articles to borrow from.
+    const availableRelated = Math.min(3, dataset.articles.filter((peer) => peer.cluster === article.cluster).length - 1 + existingArticleSlugs.size);
+    if (!Array.isArray(article.relatedArticleLinks) || article.relatedArticleLinks.length < availableRelated) failures.push(`${prefix}: needs at least ${availableRelated} related article links.`);
     (article.relatedArticleLinks || []).forEach((slug) => {
       if (!articleSlugs.has(slug) && !existingArticleSlugs.has(slug)) failures.push(`${prefix}: related article slug is unknown: ${slug}`);
     });

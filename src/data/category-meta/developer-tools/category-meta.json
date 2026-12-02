@@ -6,45 +6,20 @@
     {
       "title": "Geliştiriciler için",
       "description": "JSON, regex, Base64 ve minify gibi günlük debug adımlarını tarayıcıdan hızlıca açar.",
-      "tools": [
-        "dev/json-formatter",
-        "dev/regex-tester"
-      ]
+      "tools": []
     },
     {
       "title": "QA ekipleri için",
       "description": "Veri formatlarını ve kısa kod parçalarını test senaryolarına eklemeden önce kontrol eder.",
-      "tools": [
-        "dev/json-validator",
-        "dev/base64-converter"
-      ]
+      "tools": []
     },
     {
       "title": "Teknik içerik ekipleri için",
       "description": "Markdown, HTML ve örnek kod çıktılarında temiz dönüşümler sağlar.",
-      "tools": [
-        "dev/markdown-to-html",
-        "dev/html-to-markdown"
-      ]
+      "tools": []
     }
   ],
-  "commonTasks": [
-    {
-      "name": "Developer Tools içinde hızlı başlangıç",
-      "description": "En sık kullanılan aracı seçip doğrudan ilgili iş akışına geçmenizi sağlar.",
-      "tool": "dev/json-formatter"
-    },
-    {
-      "name": "Developer Tools çıktısını kontrol etmek",
-      "description": "Sonucu paylaşmadan önce biçim, ölçü veya içerik tutarlılığını gözden geçirmenize yardımcı olur.",
-      "tool": "dev/json-validator"
-    },
-    {
-      "name": "Alternatif aracı seçmek",
-      "description": "Benzer görevler arasında ihtiyacınıza uygun aracı karşılaştırarak seçmenizi kolaylaştırır.",
-      "tool": "dev/markdown-to-html"
-    }
-  ],
+  "commonTasks": [],
   "decisionTable": [
     {
       "need": "Hızlı tek adımlı işlem gerekiyorsa",

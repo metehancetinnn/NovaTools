@@ -73,14 +73,12 @@ for (const route of [
   '/categories/finance-tools.html',
   '/categories/developer-tools.html',
   '/categories/security-tools.html',
-  '/categories/productivity-tools.html',
-  '/categories/data-tools.html',
   '/categories/design-tools.html'
 ]) {
   assert.ok(sitemapGenerator.includes(`['${route}'`), `Sitemap generator is missing ${route}`);
 }
 // Retired on 2026-11-27 (src/server/http/retired-routes.mjs): they answer 410 and must not be listed.
-for (const route of ['/categories/pdf-tools.html', '/categories/image-tools.html']) {
+for (const route of ['/categories/pdf-tools.html', '/categories/image-tools.html', '/categories/data-tools.html', '/categories/productivity-tools.html', '/categories/social-media-tools.html', '/categories/text-writing.html']) {
   assert.ok(!sitemapGenerator.includes(`['${route}'`), `Sitemap generator still lists retired ${route}`);
 }
 
@@ -118,10 +116,6 @@ assert.doesNotMatch(
   'Recent tool history must remain browser-local.'
 );
 for (const workflowRoute of [
-  '/tools/dev/json-validator/',
-  '/tools/text/text-diff/',
-  '/tools/design/qr-code-designer/',
-  '/tools/security/password-strength/',
   '/tools/converters/unit-converter/'
 ]) {
   const inSitemap = read('public/sitemap.xml').includes(`https://mc-novatools.com${workflowRoute}`);
@@ -135,13 +129,9 @@ for (const workflowRoute of [
 const categorySitemapContract = new Map([
   ['/categories/finance-tools.html', 'finance'],
   ['/categories/developer-tools.html', 'dev'],
-  ['/categories/text-writing.html', 'text'],
   ['/categories/converters.html', 'converters'],
   ['/categories/calculator-tools.html', 'calculators'],
   ['/categories/security-tools.html', 'security'],
-  ['/categories/social-media-tools.html', 'social'],
-  ['/categories/productivity-tools.html', 'productivity'],
-  ['/categories/data-tools.html', 'data'],
   ['/categories/design-tools.html', 'design']
 ]);
 const toolsSitemap = read('public/sitemap-tools.xml');

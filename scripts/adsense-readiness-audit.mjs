@@ -43,23 +43,9 @@ const REQUIRED_FILES = [
 
 // These routes are real files kept for controlled remediation, but they must
 // not be indexed or monetized until their product contract is truthful.
-const NON_INDEXABLE_TOOL_ROUTES = [
-  {
-    source: 'src/tools/news/summarizer/index.html',
-    route: '/tools/news/summarizer/',
-    sitemapIgnore: 'src/tools/news/summarizer/**'
-  },
-  {
-    source: 'src/tools/religious/islamic-calendar/index.html',
-    route: '/tools/religious/islamic-calendar/',
-    sitemapIgnore: 'src/tools/religious/islamic-calendar/**'
-  },
-  {
-    source: 'src/tools/social/url-shortener/index.html',
-    route: '/tools/social/url-shortener/',
-    sitemapIgnore: 'src/tools/social/url-shortener/**'
-  }
-];
+// The summarizer, Islamic calendar and URL shortener were retired on 2026-12-02
+// (410 Gone, src/server/http/retired-routes.mjs); none remain here.
+const NON_INDEXABLE_TOOL_ROUTES = [];
 
 const GENERIC_TOOL_COPY_PATTERNS = [
   /turn a common browser workflow into a clearer, repeatable process/i,
@@ -93,9 +79,10 @@ const publicHtml = [
   ...blogPages
 ];
 
-// The PDF and Image hubs were retired on 2026-11-27 (decision D-012), leaving 10.
-// The floor guards against a build that loses hubs; it is not a page-count target.
-if (categoryPages.length < 10) errors.push(`Expected at least 10 category pages; found ${categoryPages.length}`);
+// Hubs retired: PDF and Image (2026-11-27, D-012); Data, Productivity, Social and Text
+// (2026-12-02, D-016), leaving 7. The floor guards against a build that loses hubs; it is
+// not a page-count target.
+if (categoryPages.length < 7) errors.push(`Expected at least 7 category pages; found ${categoryPages.length}`);
 if (toolPages.length < 100) warnings.push(`Expected roughly 100+ tool pages; found ${toolPages.length}`);
 
 for (const file of ['index.html', ...categoryPages]) {

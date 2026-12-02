@@ -6,11 +6,21 @@
   "tier": 1,
   "cpc": {
     "tr": 2.5,
-    "us": 3.0
+    "us": 3
   },
   "keywords": {
-    "tr": ["konut kredisi hesaplama", "aylık taksit hesaplama", "faiz oranı", "kkdf bsmv hesaplama"],
-    "en": ["turkey mortgage calculator", "home loan calculator", "monthly payment", "kkdf bsmv"]
+    "tr": [
+      "konut kredisi hesaplama",
+      "aylık taksit hesaplama",
+      "faiz oranı",
+      "kkdf bsmv hesaplama"
+    ],
+    "en": [
+      "turkey mortgage calculator",
+      "home loan calculator",
+      "monthly payment",
+      "kkdf bsmv"
+    ]
   },
   "description": {
     "tr": "Ücretsiz konut kredisi hesaplama aracı. KKDF ve BSMV dahil aylık taksit, toplam geri ödeme ve faiz oranlarını hesaplayın.",
@@ -45,8 +55,7 @@
     "lazyLoad": false
   },
   "relatedTools": [
-    "finance/compound-interest",
-    "finance/cloud-cost"
+    "finance/compound-interest"
   ],
   "memoryLimits": {
     "maxResults": 360

@@ -22,13 +22,13 @@ const TOOL_RELATIONSHIPS = {
   },
   'finance/mortgage-tr': {
     next: ['finance/compound-interest'],
-    related: ['finance/cloud-cost'],
+    related: [],
     geoBoost: { 'TR': 1.0, 'default': 0.3 }
   },
   'finance/compound-interest': {
     next: ['finance/mortgage-tr'],
-    related: ['finance/cloud-cost'],
-    confidence: { 'finance/mortgage-tr': 0.50, 'finance/cloud-cost': 0.40 }
+    related: [],
+    confidence: { 'finance/mortgage-tr': 0.50 }
   }
 };
 
@@ -109,7 +109,6 @@ function getRecommendationReason(tool, type) {
     related: {
       'pdf/compress': 'Benzer işlem için PDF aracı',
       'image/compress': 'Görsel optimizasyonu',
-      'finance/cloud-cost': 'Bulut maliyet analizi'
     }
   };
   
@@ -164,7 +163,7 @@ export function getPersonalizedRecommendations() {
       pdf: ['pdf/compress', 'pdf/merge', 'pdf/split'],
       image: ['image/compress', 'image/convert'],
       finance: ['finance/compound-interest', 'finance/mortgage-tr'],
-      dev: ['dev/json-formatter', 'dev/regex-tester']
+      dev: ['dev/geo-compliance-inspector']
     };
     
     const usedTools = new Set(history.map(h => h.tool));

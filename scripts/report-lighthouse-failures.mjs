@@ -40,7 +40,11 @@ function summarizeConsoleErrors(lhr) {
 }
 
 function summarizeLayoutShifts(lhr) {
-  const items = lhr.audits?.['layout-shifts']?.details?.items || [];
+  // Lighthouse 12+ names this audit 'layout-shifts'; the 11.x bundled with @lhci/cli 0.13
+  // calls it 'layout-shift-elements', so CI failures used to print no element at all.
+  const items = lhr.audits?.['layout-shifts']?.details?.items
+    || lhr.audits?.['layout-shift-elements']?.details?.items
+    || [];
   return items.slice(0, 8).map((item) => {
     const score = item.score ?? item.value ?? '';
     const node = item.node?.selector || item.node?.snippet || item.node?.nodeLabel || item.node?.path || '';

@@ -14,7 +14,7 @@ export function createHeader() {
     <div class="container">
       <div class="flex items-center justify-between py-4">
         <a href="/" class="flex items-center gap-2 text-xl font-bold text-primary-600" aria-label="NovaTools Ana Sayfa">
-          <img src="/logo-bird.png" alt="NovaTools MC" class="header-logo-img" width="44" height="44">
+          <img src="/logo-bird.png" alt="" class="header-logo-img" width="44" height="44">
           <span class="logo-text">NovaTools <span class="logo-mc">MC</span></span>
         </a>
         <div class="flex items-center gap-3">

@@ -923,7 +923,9 @@
       'Convert units': 'Birim dönüştür', 'Calculate percentage': 'Yüzde hesapla', 'Convert number base': 'Sayı tabanını dönüştür'
     };
     const qualityCopy = qualityCopyByLanguage[currentLanguage] || qualityCopyByLanguage.en;
-    const workflow = workflowByCategory[category] || workflowByCategory.productivity;
+    // Only some categories have a curated multi-tool sequence; the rest (dev, security,
+    // education, design) show no "finish the whole task" card rather than throwing.
+    const workflow = workflowByCategory[category] || [];
     const safeText = (value) => String(value).replace(/[&<>"']/g, (character) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[character]);
@@ -978,11 +980,12 @@
         <strong>${qualityCopy.privacy}</strong>
         <p>${qualityCopy.privacyBody}</p>
       </div>
+      ${workflowMarkup ? `
       <div class="tool-professional-card tool-workflow-card">
         <strong>${qualityCopy.finish}</strong>
         <p>${qualityCopy.finishBody}</p>
         <ol class="tool-workflow-steps">${workflowMarkup}</ol>
-      </div>
+      </div>` : ''}
       <div class="tool-professional-actions">
         <a href="${categoryRoute}">${qualityCopy.relatedTools}</a>
         <a href="${guideRoute}">${qualityCopy.relatedGuide}</a>
@@ -990,11 +993,10 @@
         ${recentMarkup ? `<span class="tool-recent-label">${qualityCopy.continue}</span>${recentMarkup}` : ''}
       </div>`;
 
-    if (hero.parentElement) {
-      hero.parentElement.insertAdjacentElement('afterend', panel);
-    } else {
-      main.insertAdjacentElement('afterbegin', panel);
-    }
+    // Appended after the page content, not under the hero: inserted there after load it
+    // pushed the tool itself ~470px down (Lighthouse CLS 0.09 on compound-interest) and
+    // put generic help notes between the visitor and the tool they came for.
+    main.insertAdjacentElement('beforeend', panel);
   }
 
   window.i18n = {

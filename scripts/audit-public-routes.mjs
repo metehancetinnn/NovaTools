@@ -254,7 +254,7 @@ function auditGeneratedArticleRoutes() {
 
 function auditCategoryShells() {
   const categories = walkHtml('categories').filter((file) => file !== 'categories/index.html');
-  if (categories.length < 12) warn(`Expected 12+ category pages; found ${categories.length}`);
+  if (!categories.length) fail('No built category hubs were found.');
   for (const file of categories) {
     const html = readDist(file);
     if (!html.includes('guide-tools-grid')) {

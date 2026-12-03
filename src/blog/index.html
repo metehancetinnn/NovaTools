@@ -147,7 +147,7 @@
               <p data-blog-ui="featuredDescription">A timely, high-intent guide selected for readers who want a practical next step.</p>
             </div>
           </div>
-          <div id="featuredArticle"></div>
+          <div id="featuredArticle"><div class="featured-article"><div><h3>School counseling: a worked pre/post example</h3><p>Use synthetic survey exports to check which students match and why each question may have a different number of valid pairs.</p><a class="btn btn-secondary" href="/tools/education/pre-post-results/#worked-example">Follow the worked example</a></div></div></div>
           <div class="filter-strip" id="categoryFilters" role="group" aria-label="Category filters"></div>
           <div class="section-heading">
             <div>
@@ -156,7 +156,7 @@
             </div>
           </div>
           <div id="articleGrid" class="article-grid" aria-live="polite"></div>
-          <div id="emptyState" class="empty-state" aria-live="polite">
+          <div id="emptyState" class="empty-state" aria-live="polite" hidden>
             <div class="empty-state__icon" aria-hidden="true">⌕</div>
             <h2>No articles in this category yet</h2>
             <p>Try another category or view every article.</p>
@@ -345,6 +345,7 @@
         relatedArticles.innerHTML = (related.length ? related : sortedArticles().slice(0, 3)).map(card).join('');
         articleGrid.hidden = list.length === 0;
         emptyState.classList.toggle('is-visible', list.length === 0);
+        emptyState.hidden = list.length !== 0;
         loadMore.hidden = list.length <= visibleCount;
         articleGrid.classList.remove('is-fading');
         renderPopular(list.length ? list : sortedArticles());

@@ -83,7 +83,7 @@ const publicHtml = [
 // (2026-12-02, D-016), leaving 7. The floor guards against a build that loses hubs; it is
 // not a page-count target.
 if (categoryPages.length < 7) errors.push(`Expected at least 7 category pages; found ${categoryPages.length}`);
-if (toolPages.length < 100) warnings.push(`Expected roughly 100+ tool pages; found ${toolPages.length}`);
+if (!toolPages.length) errors.push('No tool source pages were found.');
 
 for (const file of ['index.html', ...categoryPages]) {
   const html = read(file);

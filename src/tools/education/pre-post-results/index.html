@@ -85,6 +85,10 @@
     .summary-label { margin-top: 1rem; }
     .tool-description { max-width: 1040px; margin: 0 auto; padding: 0 1rem 2rem; }
     .tool-description h2 { margin-top: 2rem; }
+    #worked-example { scroll-margin-top: 6rem; }
+    .example-inputs > * { min-width: 0; }
+    .example-inputs pre { overflow-x: auto; padding: 0.75rem; border: 1px solid var(--border-default); border-radius: 8px; }
+    .example-results caption { text-align: left; font-weight: 600; padding: 0.45rem; }
     @media (max-width: 720px) { .pair { grid-template-columns: 1fr; } }
     @media print {
       body * { visibility: hidden; }
@@ -139,13 +143,14 @@
       <h1>Pre/Post Results Builder</h1>
       <p class="tool-updated-note">Last updated: <time datetime="2026-11-28">2026-11-28</time></p>
       <p>For school counselors who give the same short survey before and after a lesson unit or small group. Paste both sets of answers and get matched-student results by objective, a chart, a results table and a summary paragraph for your report. The answers never leave your browser.</p>
+      <p><a href="#worked-example">See a worked example with copyable CSV</a></p>
     </div>
 
     <section class="panel" aria-labelledby="step1">
       <h2 id="step1">1. Paste the answers</h2>
       <label for="reportTitle">Report title</label>
       <input id="reportTitle" class="field" type="text" placeholder="e.g. Grade 7 small group: managing test stress (Fall 2026)">
-      <p class="hint">Use one row per student and one column per question, with a student code column (not names). Copy the cells from Google Sheets or Excel, or open a CSV export from Google Forms or Microsoft Forms. Both sheets need the same question columns.</p>
+      <p class="hint">Use one row per student and one column per question, with a student code column (not names). Copy the selected cells from Google Sheets or Excel, or open a CSV from Google Forms. For Microsoft Forms, open responses in Excel first. The same private student code and question columns must appear on both surveys; do not join using the form's response ID.</p>
       <div class="pair">
         <div>
           <label for="preInput">Before (pre-survey)</label>
@@ -224,6 +229,46 @@
       <li><strong>Change in percentage points</strong> and, for scale questions, the mean before and after, with reverse scoring applied.</li>
       <li><strong>Objective results:</strong> the average of the questions assigned to each objective.</li>
     </ul>
+
+
+    <section aria-labelledby="worked-example">
+      <h2 id="worked-example">Worked example: planning where to get school help</h2>
+      <p>Suppose a short classroom lesson asks students to rate two skills on the same 1&ndash;4 scale before and after: identifying a school resource and choosing the next step to get help. The rows below are fictional. Copy each block into the corresponding survey box; use <strong>Student code</strong> to match students and leave <strong>Only count students who answered both surveys</strong> checked.</p>
+      <div class="pair example-inputs">
+        <div>
+          <p><strong>Before CSV</strong></p>
+          <pre id="worked-example-pre" tabindex="0" aria-label="Copyable before survey CSV"><code>Student code,Resource,Next step
+A01,2,2
+A02,3,3
+A03,4,
+A04,2,3</code></pre>
+        </div>
+        <div>
+          <p><strong>After CSV</strong></p>
+          <pre id="worked-example-post" tabindex="0" aria-label="Copyable after survey CSV"><code>Student code,Resource,Next step
+A01,4,3
+A02,2,3
+A03,4,3
+A05,3,4</code></pre>
+        </div>
+      </div>
+      <ol>
+        <li>Set both answer types to <strong>Scale (1 to N)</strong> and both scale tops to <strong>4</strong>. Leave Reverse off. Set the target to <strong>3</strong> for both questions. In your own lesson, choose and document the targets before reviewing the results.</li>
+        <li>Build the results. Four rows are present in each survey, but only three codes match. A04 appears only before and A05 only after. A03 is matched but has a blank before answer for Next step, so that code counts for Resource but not for either Next step mean or percentage.</li>
+      </ol>
+      <div class="table-wrap" role="region" aria-label="Worked example results" tabindex="0">
+        <table class="pp-table example-results">
+          <caption>Expected results (rounded as shown by the tool)</caption>
+          <thead><tr><th scope="col">Question</th><th scope="col">Valid pairs</th><th scope="col">Mean before &rarr; after</th><th scope="col">Meeting target before &rarr; after</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Resource</th><td>3</td><td>3.00 &rarr; 3.33</td><td>2 of 3 &rarr; 2 of 3 (67% &rarr; 67%; 0 percentage points)</td></tr>
+            <tr><th scope="row">Next step</th><td>2</td><td>2.50 &rarr; 3.00</td><td>1 of 2 &rarr; 2 of 2 (50% &rarr; 100%; +50 percentage points)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Resource's mean rose without more students reaching the target. For Next step, the change represents <em>one</em> additional student out of two valid pairs, not a 50% improvement in learning. Report the denominator and both percentages, and avoid attributing the difference to the lesson alone.</p>
+      <p>Before using your own data, keep just a locally assigned code and the question columns; remove names, emails, timestamps and free-text notes if they are not needed. An optional saved project contains the response rows, so store or share it only as your school permits. The <a href="https://support.google.com/docs/answer/139706?hl=en">Google Forms guide to viewing and exporting responses</a> shows how to download a CSV. For Microsoft Forms, <a href="https://support.microsoft.com/en-us/forms/check-and-share-your-form-results">open responses in Excel</a> and copy just the needed columns. The <a href="https://www.schoolcounselor.org/getmedia/097ddd89-fa7f-4c28-b8a4-0c219d24aaf7/asca-national-model-fifth-edition.pdf#page=10">ASCA National Model (fifth edition)</a> describes pre/post assessments as one way to measure student learning of the ASCA Student Standards; this fictional example is not an ASCA template or endorsement.</p>
+    </section>
 
     <h2 id="writing-questions">Writing questions that measure your objectives</h2>
     <p>Each objective needs at least one question that a student could answer differently after the lesson. Ask about one thing per question ("I can name two adults at school I can go to for help", not "I feel safe and know who to ask"). Keep the wording, order and answer scale identical in both surveys, and give the post-survey soon after the last session so other events have less time to affect the answers. For knowledge questions, use a single correct option and enter it as the right answer.</p>

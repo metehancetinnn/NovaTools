@@ -8,6 +8,7 @@ module.exports = {
       url: [
         'http://localhost/',
         'http://localhost/pricing/',
+        'http://localhost/tools/education/pre-post-results/',
         'http://localhost/tools/finance/compound-interest/',
       ],
       numberOfRuns: 2,

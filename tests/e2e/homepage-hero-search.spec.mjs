@@ -157,3 +157,31 @@ test.describe('Homepage hero and tool search', () => {
     expect(claimed).toBe(openable);
   });
 });
+
+test('the counseling headline and both actions follow the selected locale', async ({ page }) => {
+  const href = '/tools/education/pre-post-results/';
+  await page.goto('/?lang=tr');
+  const hero = page.locator('.home-hero');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await expect(page).toHaveTitle('Rehberlik Etkinliği Ön Test / Son Test Sonuçları | MC NovaTools');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Ön test ve son test yanıtlarını sonuç raporuna dönüştürün');
+  await expect(hero.locator('.home-hero__lede')).toContainText('Yanıtlar tarayıcınızdan dışarı çıkmaz.');
+  const build = hero.getByRole('link', { name: 'Ön test ve son test raporu oluştur' });
+  const example = hero.getByRole('link', { name: 'Hesaplamalı örneği incele' });
+  const buildUrl = new URL(await build.getAttribute('href'), page.url());
+  expect(buildUrl.pathname).toBe(href);
+  expect(buildUrl.searchParams.get('lang')).toBe('tr');
+  expect(new URL(await example.getAttribute('href'), page.url()).hash).toBe('#worked-example');
+  await example.click();
+  await expect(page).toHaveURL(/pre-post-results\/.*#worked-example$/);
+  await expect(page.locator('#worked-example')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#turkce-kullanim')).toHaveText('Türkçe hızlı başlangıç: Ön test ve son test raporu');
+  await expect(page.locator('#turkce-kullanim').locator('..')).toHaveAttribute('lang', 'tr');
+  expect(new URL(page.url()).searchParams.get('lang')).toBe('tr');
+
+  await page.goto('/?lang=en');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Turn pre/post survey answers into a results report');
+  await expect(hero.getByRole('link', { name: 'Build pre/post results' })).toBeVisible();
+});

@@ -523,6 +523,15 @@
   }
 
   function updatePageTranslations() {
+    document.querySelectorAll('a[data-i18n-link][href]').forEach((link) => {
+      const original = storeOriginalContent(link, 'href', link.getAttribute('href') || '');
+      if (!original.startsWith('/') || original.startsWith('//')) return;
+      const url = new URL(original, window.location.origin);
+      if (url.origin !== window.location.origin) return;
+      const href = localizedHref(currentLanguage, url.pathname, url.search) + url.hash;
+      if (link.getAttribute('href') !== href) link.setAttribute('href', href);
+    });
+
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       const original = storeOriginalContent(el, 'text', el.textContent);

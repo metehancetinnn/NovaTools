@@ -20,6 +20,7 @@ for (const [name, width, height] of [['phone', 390, 844], ['desktop', 1440, 900]
 
     expect((await page.goto(TOOL))?.ok()).toBeTruthy();
     await expect(page.locator('#worked-example')).toHaveCount(1);
+    await expect(page.locator('link[rel=manifest]')).toHaveAttribute('href', '/manifest.json');
     await page.locator('#preFile').setInputFiles(payload('before.csv',
       'Student code,Frequency\n' + MARKER + ',Often\nB,Never\nC,Unsure\nE,Sometimes\n'));
     await page.locator('#postFile').setInputFiles(payload('after.csv',

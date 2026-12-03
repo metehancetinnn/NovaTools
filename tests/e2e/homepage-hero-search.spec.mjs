@@ -160,9 +160,15 @@ test.describe('Homepage hero and tool search', () => {
 
 test('the counseling headline and both actions follow the selected locale', async ({ page }) => {
   const href = '/tools/education/pre-post-results/';
-  await page.goto('/?lang=tr');
+  await page.goto('/?lang=tr&utm_source=example');
   const hero = page.locator('.home-hero');
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://mc-novatools.com/?lang=tr');
+  for (const [lang, url] of [['en', 'https://mc-novatools.com/'], ['tr', 'https://mc-novatools.com/?lang=tr'], ['x-default', 'https://mc-novatools.com/']]) {
+    const alternate = page.locator(`link[rel="alternate"][hreflang="${lang}"]`);
+    await expect(alternate).toHaveCount(1);
+    await expect(alternate).toHaveAttribute('href', url);
+  }
   await expect(page).toHaveTitle('Rehberlik Etkinliği Ön Test / Son Test Sonuçları | MC NovaTools');
   await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Ön test ve son test yanıtlarını sonuç raporuna dönüştürün');
   await expect(hero.locator('.home-hero__lede')).toContainText('Yanıtlar tarayıcınızdan dışarı çıkmaz.');

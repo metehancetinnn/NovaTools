@@ -1,4 +1,12 @@
 {
+  "counselingHome": {
+    "title": "Turn pre/post survey answers into a results report",
+    "lede": "For school counselors: paste the before and after answers from a lesson unit or small group and get matched-student results by objective, a chart and a summary paragraph. The answers never leave your browser.",
+    "build": "Build pre/post results",
+    "example": "See a worked example",
+    "search": "Search tools, e.g. pre/post or percentage",
+    "task": "Graph a lesson's pre/post survey"
+  },
   "nav": {
     "home": "Home",
     "pdf": "PDF Tools",

@@ -1,4 +1,12 @@
 {
+  "counselingHome": {
+    "title": "Ön test ve son test yanıtlarını sonuç raporuna dönüştürün",
+    "lede": "Okul psikolojik danışmanları için: Bir sınıf rehberliği etkinliğinin veya küçük grup çalışmasının ön test ve son test yanıtlarını yapıştırın. Aynı öğrencilerin eşleşen yanıtlarından hedef bazında sonuçları, grafiği ve özet paragrafı alın. Yanıtlar tarayıcınızdan dışarı çıkmaz. Araç arayüzü İngilizcedir; Türkçe bir hızlı başlangıç rehberi vardır.",
+    "build": "Ön test ve son test raporu oluştur",
+    "example": "Hesaplamalı örneği incele",
+    "search": "Araç ara, örneğin ön test veya yüzde",
+    "task": "Ön test ve son test yanıtlarını grafiğe dök"
+  },
   "nav": {
     "home": "Ana Sayfa",
     "pdf": "PDF Araçları",

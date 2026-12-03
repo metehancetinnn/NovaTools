@@ -23,7 +23,7 @@ export function renderGlobalFooter() {
   <div class="global-footer__inner">
     <section class="global-footer__brand" aria-labelledby="global-footer-brand">
       <h2 id="global-footer-brand">MC NovaTools</h2>
-      <p>Privacy-first browser utilities for PDF, image, developer, finance, text, data, and productivity workflows.</p>
+      <p>Browser-based tools for school counseling reports, calculations, conversions, and selected developer workflows.</p>
       <p><a href="mailto:support@mc-novatools.com">support@mc-novatools.com</a></p>
     </section>
     <nav class="global-footer__nav" aria-label="Company links">

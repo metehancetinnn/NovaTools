@@ -10,7 +10,7 @@ const outputContract = fs.readFileSync(new URL('../scripts/enforce-production-ou
 const themeToggle = fs.readFileSync(new URL('../src/theme-toggle.mjs', import.meta.url), 'utf8');
 const redirects = fs.readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
 
-assert.match(workflow, /wrangler@4\.114\.0 pages deploy/);
+assert.match(workflow, /wrangler@4\.170\.0 pages deploy/);
 assert.match(workflow, /--commit-hash "\$GITHUB_SHA"/);
 assert.match(workflow, /node scripts\/enforce-production-output-contract\.mjs/);
 assert.match(workflow, /node scripts\/reconcile-cloudflare-production-hosts\.mjs/);
@@ -28,6 +28,42 @@ assert.match(workflow, /CUSTOM_DOMAIN_HEALTH_URL: https:\/\/www\.mc-novatools\.c
 assert.match(workflow, /node scripts\/resolve-cloudflare-pages-deployment\.mjs/);
 assert.match(workflow, /node scripts\/smoke-cloudflare-pages\.mjs/);
 assert.doesNotMatch(workflow, /https:\/\/\$\{CLOUDFLARE_PROJECT_NAME\}\.pages\.dev/);
+
+
+// Deployment secrets must never become ambient job credentials accessible to
+// dependency installation, tests, build, or other unrelated commands.
+const cloudflareSecretKey = /secrets\.(CLOUDFLARE_API_TOKEN|CLOUDFLARE_ACCOUNT_ID|CLOUDFLARE_PROJECT_NAME)\b/g;
+const secretKeys = (text) => [...text.matchAll(cloudflareSecretKey)].map(([, key]) => key).sort();
+const allDeploySecrets = ['CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_PROJECT_NAME'];
+const edgeSecrets = allDeploySecrets.slice(0, 2);
+const allowedSecretsByStep = new Map([
+  ['Deploy to Cloudflare Pages', allDeploySecrets],
+  ['Reconcile production hostnames', allDeploySecrets],
+  ['Resolve deployed Cloudflare Pages URLs', allDeploySecrets],
+  ['Report apex DNS and CAA evidence', allDeploySecrets],
+  ['Diagnose apex custom-domain edge policy', edgeSecrets],
+  ['Diagnose www custom-domain edge policy', edgeSecrets],
+]);
+const production = workflow.slice(workflow.indexOf('  production-deploy:'));
+const stepBlocks = [...production.replaceAll('\r\n', '\n').matchAll(
+  /^      - name: ([^\n]+)\n([\s\S]*?)(?=^      - name: |(?![\s\S]))/gm
+)];
+let expectedSecretReferences = 0;
+const checkedSteps = new Set();
+for (const [, name, block] of stepBlocks) {
+  const allowed = allowedSecretsByStep.get(name) ?? [];
+  assert.deepEqual(secretKeys(block), allowed, 'Unexpected Cloudflare credentials in ' + name);
+  checkedSteps.add(name);
+  expectedSecretReferences += allowed.length;
+}
+for (const name of allowedSecretsByStep.keys()) {
+  assert.ok(checkedSteps.has(name), 'Missing credential-consuming step: ' + name);
+}
+assert.equal(secretKeys(workflow).length, expectedSecretReferences, 'Cloudflare credentials must be step-scoped');
+const productionSteps = stepBlocks.map(([, name]) => name);
+const lighthouseGate = productionSteps.indexOf('Enforce Lighthouse gate');
+assert.ok(lighthouseGate >= 0 && lighthouseGate < productionSteps.indexOf('Deploy to Cloudflare Pages'),
+  'Deterministic Lighthouse failures must block production deployment');
 
 assert.match(hostReconciler, /pages\/projects\/\$\{encodeURIComponent\(projectName\)\}\/domains/);
 assert.match(hostReconciler, /getDomain/);

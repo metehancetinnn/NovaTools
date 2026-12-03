@@ -197,8 +197,14 @@ export function applySeo(options = {}) {
   if (meta.title) document.title = meta.title;
   if (meta.description) ensureMeta('meta[name="description"]', { name: 'description', content: meta.description });
 
-  const canonicalUrl = setCanonical(options.path || window.location.pathname);
-  setHreflang(options.alternates || buildHreflang(options.path || window.location.pathname));
+  // The homepage i18n runtime owns its query-based canonical and alternate URLs.
+  const existingCanonical = options.type === 'home'
+    ? document.head.querySelector('link[rel="canonical"]')?.href
+    : undefined;
+  const canonicalUrl = existingCanonical || setCanonical(options.path || window.location.pathname);
+  if (options.type !== 'home' || options.alternates) {
+    setHreflang(options.alternates || buildHreflang(options.path || window.location.pathname));
+  }
 
   ensureMeta('meta[property="og:title"]', { property: 'og:title', content: meta.title });
   ensureMeta('meta[property="og:description"]', { property: 'og:description', content: meta.description });

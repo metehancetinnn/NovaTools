@@ -31,6 +31,14 @@ function isServablePath(pathname) {
   return fs.existsSync(path.join(distDir, `${pathname}.html`));
 }
 
+function normalizeSameOriginManifest(html) {
+  return html.replace(/<link\b[^>]*>/gi, (tag) => {
+    if (!/\brel\s*=\s*["']manifest["']/i.test(tag)) return tag;
+    return tag.replace(/(\bhref\s*=\s*)(["'])https:\/\/mc-novatools\.com(\/manifest\.json(?:[?#][^"']*)?)\2/i,
+      (_match, prefix, quote, value) => prefix + quote + value + quote);
+  });
+}
+
 function normalizeHtmlDefaultTheme(html) {
   return html.replace(/<html\b([^>]*?)\bdata-theme=(['"])dark\2([^>]*)>/i, '<html$1data-theme="light"$3>');
 }
@@ -95,6 +103,7 @@ for (const filePath of htmlFiles) {
 
   const alternatesBefore = after;
   after = pruneUnservableAlternates(after, isServablePath);
+  after = normalizeSameOriginManifest(after);
   if (after !== alternatesBefore) prunedAlternateFiles += 1;
 
   if (!after.includes(marker)) {
@@ -142,6 +151,7 @@ for (const filePath of htmlFiles) {
   if (!html.includes(marker)) missingBootstrap.push(relative);
   if (html.includes(legacyWwwOrigin)) staleWwwOrigins.push(relative);
   if (/<html\b[^>]*\bdata-theme=(['"])dark\1[^>]*>/i.test(html)) darkHtmlDefaults.push(relative);
+  if (normalizeSameOriginManifest(html) !== html) crossOriginInternalAssets.push(relative);
   if (/<(?:link|script)\b[^>]*(?:href|src)=["']https:\/\/mc-novatools\.com\/(?:css|styles|js|assets|vendor|wasm)\//i.test(html)) crossOriginInternalAssets.push(relative);
   if (/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']https:\/\/fonts\.googleapis\.com\//i.test(html)) blockedGoogleFontStyles.push(relative);
   if (normalizeGeneralLocaleSeoHtml(html) !== html) staleLocaleSeoHtml.push(relative);

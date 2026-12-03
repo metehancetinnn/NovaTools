@@ -70,7 +70,8 @@ try {
   // Imported dynamically for the same reason the launch is guarded: on an image
   // without the browser package this must degrade, not abort the build.
   const { chromium } = await import('@playwright/test');
-  browser = await chromium.launch();
+  const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
+  browser = await chromium.launch(executablePath ? { executablePath } : {});
 } catch (error) {
   server.close();
   if (PRERENDER_REQUIRED) throw error;

@@ -199,3 +199,16 @@ assert.doesNotMatch(page, /ASCA[- ](?:approved|endorsed|certified)|proves? (?:yo
 assert.doesNotMatch(page, /LPC|Licensed Professional Counselor/);
 
 console.log('pre/post results: pass');
+
+const denominatorPre = parseTable('Code,Frequency\nA,2\nB,3\nC,unknown');
+const denominatorPost = parseTable('Code,Frequency\nC,2\nB,3\nA,1\nD,1\nA,2');
+const denominatorConfig = { idColumn: 'Code', items: [{ column: 'Frequency', type: 'likert', scaleMax: 3 }] };
+const pairResult = analyze(denominatorPre, denominatorPost, denominatorConfig);
+assert.equal(pairResult.counts.matched, 3);
+assert.equal(pairResult.items[0].n, 2);
+assert.equal(pairResult.items[0].post.mean, 2.5);
+assert.match(pairResult.warnings.find(w => w.code === 'small-group').message, /Frequency.*matched pairs, n=2.*50 percentage points/);
+const waveResult = analyze(denominatorPre, denominatorPost, { ...denominatorConfig, matchedOnly: false });
+const waveWarnings = waveResult.warnings.filter(w => w.code === 'small-group').map(w => w.message);
+assert.ok(waveWarnings.some(w => /before responses, n=2.*50 percentage points/.test(w)));
+assert.ok(waveWarnings.some(w => /after responses, n=4.*25 percentage points/.test(w)));

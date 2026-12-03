@@ -119,6 +119,21 @@ export function guessItemType(values) {
   return { type: 'knowledge' };
 }
 
+function normalizeLabel(value) {
+  return value.trim().normalize('NFC');
+}
+
+function prepareTextScale(item) {
+  const labels = String(item.labels ?? '').split(/\r?\n/).map(normalizeLabel);
+  if (labels.length < 2 || labels.length > 10 || labels.includes('') || new Set(labels).size !== labels.length) {
+    throw new Error(`For "${item.column}", enter 2 to 10 distinct, nonblank labels in score order.`);
+  }
+  if (item.agreeAt && (!Number.isInteger(item.agreeAt) || item.agreeAt < 1 || item.agreeAt > labels.length)) {
+    throw new Error(`For "${item.column}", choose a target between 1 and ${labels.length}.`);
+  }
+  return { ...item, scaleMax: labels.length, labelScores: new Map(labels.map((label, i) => [label, i + 1])) };
+}
+
 function scoreAnswer(item, raw) {
   const value = String(raw ?? '').trim();
   if (value === '') return null; // blank: skipped, not invalid
@@ -135,7 +150,7 @@ function scoreAnswer(item, raw) {
   }
   const max = Number(item.scaleMax) || 5;
   const min = Number.isInteger(item.scaleMin) ? item.scaleMin : 1;
-  const number = Number(value.replace(',', '.'));
+  const number = item.labelScores ? item.labelScores.get(normalizeLabel(value)) : Number(value.replace(',', '.'));
   if (!Number.isFinite(number) || number < min || number > max) return undefined;
   const scored = item.reverse ? max + min - number : number;
   const agreeAt = Number(item.agreeAt) || Math.max(min, max - 1);
@@ -207,7 +222,8 @@ export function analyze(pre, post, config) {
   const preOnly = [...preRows.keys()].filter((key) => !postRows.has(key)).map((key) => preRows.get(key).id);
   const postOnly = [...postRows.keys()].filter((key) => !preRows.has(key)).map((key) => postRows.get(key).id);
 
-  const items = config.items.map((item) => {
+  const items = config.items.map((configuredItem) => {
+    const item = configuredItem.type === 'text-scale' ? prepareTextScale(configuredItem) : configuredItem;
     const preCol = pre.headers.indexOf(item.column);
     const postCol = post.headers.indexOf(item.column);
     let invalid = 0;
@@ -282,13 +298,26 @@ export function analyze(pre, post, config) {
       message: `${preOnly.length} student code(s) appear only before and ${postOnly.length} only after; they are left out. Check for typos in the codes.`
     });
   }
+  for (const item of items.filter((entry) => entry.type === 'text-scale' && entry.invalid)) {
+    warnings.push({ code: 'unmapped-label', message: `"${item.column}": ${item.invalid} answer(s) did not match the ordered labels and were excluded.` });
+  }
   const invalidTotal = items.reduce((sum, item) => sum + item.invalid, 0);
   if (invalidTotal) {
     warnings.push({ code: 'invalid-answers', message: `${invalidTotal} answer(s) did not fit the question type or scale and were left out.` });
   }
   const groupSize = matchedOnly ? matchedKeys.length : Math.min(preRows.size, postRows.size);
-  if (groupSize > 0 && groupSize < 10) {
-    warnings.push({ code: 'small-group', message: `Only ${groupSize} students: one student changes a percentage by ${round(100 / groupSize)} points. Report the numbers as a description of this group.` });
+  for (const item of items) {
+    const groups = matchedOnly
+      ? [['matched pairs', item.n]]
+      : [['before responses', item.pre.n], ['after responses', item.post.n]];
+    for (const [label, n] of groups) {
+      if (n > 0 && n < 10) {
+        warnings.push({
+          code: 'small-group',
+          message: `"${item.column}" (${label}, n=${n}): one response crossing the target changes the percentage by about ${round(100 / n)} percentage points.`
+        });
+      }
+    }
   }
   if (groupSize === 0) {
     warnings.push({ code: 'no-matches', message: 'No student code appears in both sheets.' });

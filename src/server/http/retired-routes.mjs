@@ -86,6 +86,12 @@ export const RETIRED_ARTICLE_SLUGS = Object.freeze([
   'pdf-financial-records'
 ]);
 
+const RETIRED_ALIAS_ROUTES = Object.freeze([
+  '/ar/tools/dev/json-formatter/',
+  '/finance/tax/',
+  '/ar/categories/data-tools/'
+]);
+
 function normalize(pathname) {
   let path = String(pathname || '/');
   try { path = decodeURIComponent(path); } catch { /* keep raw */ }
@@ -96,6 +102,7 @@ function normalize(pathname) {
 
 export function isRetiredPath(pathname) {
   const path = normalize(pathname);
+  if (RETIRED_ALIAS_ROUTES.includes(path)) return true;
   if (RETIRED_TOOL_PREFIXES.some((prefix) => path.startsWith(prefix))) return true;
   if (RETIRED_TOOL_ROUTES.some((route) => path.startsWith(route))) return true;
   if (PLACEHOLDER_TOOL_PREFIXES.some((prefix) => path.startsWith(prefix))) return true;

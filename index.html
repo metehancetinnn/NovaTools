@@ -260,15 +260,15 @@
         </div>
         <div class="container home-hero__inner">
           <p class="home-hero__badge" id="homeHeroBadge" hidden></p>
-          <h1 class="home-hero__title" id="homeHeroTitle">
+          <h1 class="home-hero__title" id="homeHeroTitle" data-i18n="counselingHome.title">
             Turn pre/post survey answers into a results report
           </h1>
-          <p class="home-hero__lede">
+          <p class="home-hero__lede" data-i18n="counselingHome.lede">
             For school counselors: paste the before and after answers from a lesson unit or small group and get matched-student results by objective, a chart and a summary paragraph. The answers never leave your browser.
           </p>
           <p class="home-hero__cta">
-            <a class="btn btn-primary" href="/tools/education/pre-post-results/">Build pre/post results</a>
-            <a class="btn btn-secondary" href="/categories/">Browse all tools</a>
+            <a class="btn btn-primary" href="/tools/education/pre-post-results/" data-i18n-link data-i18n="counselingHome.build">Build pre/post results</a>
+            <a class="btn btn-secondary" href="/tools/education/pre-post-results/#worked-example" data-i18n-link data-i18n="counselingHome.example">See a worked example</a>
           </p>
 
           <form class="home-search" id="homeSearchForm" role="search" autocomplete="off">
@@ -279,7 +279,7 @@
                 <path d="m21 21-4.35-4.35"/>
               </svg>
               <input id="homeSearchInput" class="home-search__input" type="search"
-                     placeholder="Search tools — try “pre post”, “mortgage”, “json”"
+                     placeholder="Search tools, e.g. pre/post or percentage" data-i18n-placeholder="counselingHome.search"
                      aria-controls="homeSearchResults" aria-expanded="false">
               <kbd class="home-search__kbd" data-search-shortcut aria-hidden="true">/</kbd>
             </div>
@@ -288,7 +288,7 @@
           </form>
 
           <nav class="home-hero__tasks" aria-label="Common tasks" data-i18n-aria-label="home.tasks.ariaLabel">
-            <a class="home-task-chip" href="/tools/education/pre-post-results/">Graph a lesson's pre/post survey</a>
+            <a class="home-task-chip" href="/tools/education/pre-post-results/" data-i18n-link data-i18n="counselingHome.task">Graph a lesson's pre/post survey</a>
             <a class="home-task-chip" href="/tools/security/rlsproof/">Check Supabase row level security</a>
             <a class="home-task-chip" href="/tools/finance/compound-interest/">Compare compound interest scenarios</a>
             <a class="home-task-chip" href="/tools/converters/percentage-calculator/" data-i18n="home.tasks.percentage">Work out a percentage</a>

@@ -52,7 +52,7 @@ jobs:
         run: node tests/cloudflare-smoke-contract.mjs
 
       - name: Compile Cloudflare Pages Functions
-        run: npx --yes wrangler@4.114.0 pages functions build functions --outfile=/tmp/pages-functions-worker.js
+        run: npx --yes wrangler@4.170.0 pages functions build functions --outfile=/tmp/pages-functions-worker.js
 
       # The build prerenders the homepage grids in a real browser
       # (scripts/prerender-home.mjs), so Chromium has to be present before it
@@ -186,7 +186,7 @@ jobs:
         run: node tests/cloudflare-smoke-contract.mjs
 
       - name: Compile Cloudflare Pages Functions
-        run: npx --yes wrangler@4.114.0 pages functions build functions --outfile=/tmp/pages-functions-worker.js
+        run: npx --yes wrangler@4.170.0 pages functions build functions --outfile=/tmp/pages-functions-worker.js
 
       # The build prerenders the homepage grids in a real browser
       # (scripts/prerender-home.mjs), so Chromium has to be present before it
@@ -219,7 +219,7 @@ jobs:
         run: test -d dist && test -f dist/index.html
 
       - name: Deploy to Cloudflare Pages
-        run: npx --yes wrangler@4.114.0 pages deploy dist --project-name "$CLOUDFLARE_PROJECT_NAME" --branch main --commit-hash "$GITHUB_SHA"
+        run: npx --yes wrangler@4.170.0 pages deploy dist --project-name "$CLOUDFLARE_PROJECT_NAME" --branch main --commit-hash "$GITHUB_SHA"
 
       - name: Reconcile production hostnames
         id: reconcile_hosts

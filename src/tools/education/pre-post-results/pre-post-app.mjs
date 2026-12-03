@@ -106,7 +106,7 @@ function itemRow(column, state) {
   const include = el('input', { type: 'checkbox', checked: state.include, 'aria-label': `Include ${column}` });
   const objective = el('input', { type: 'text', value: state.objective, list: 'objectiveOptions', 'aria-label': `Objective for ${column}`, placeholder: 'Objective' });
   const type = el('select', { 'aria-label': `Answer type for ${column}` });
-  for (const [value, label] of [['likert', 'Scale (1 to N)'], ['yesno', 'Yes / no'], ['knowledge', 'Right answer']]) {
+  for (const [value, label] of [['likert', 'Scale (1 to N)'], ['text-scale', 'Ordered text scale'], ['yesno', 'Yes / no'], ['knowledge', 'Right answer']]) {
     type.append(el('option', { value, selected: state.type === value }, label));
   }
   const scale = el('input', { type: 'number', min: 2, max: 10, value: state.scaleMax ?? 5, 'aria-label': `Highest scale value for ${column}` });
@@ -114,22 +114,31 @@ function itemRow(column, state) {
   const reverse = el('input', { type: 'checkbox', checked: state.reverse, 'aria-label': `Reverse score ${column}` });
   const answer = el('input', { type: 'text', value: state.answer || '', 'aria-label': `Right answer for ${column}`, placeholder: 'e.g. B' });
 
+  const labelHint = el('label', {}, 'Labels from lowest to highest, one per line (both surveys)');
+  const labels = el('textarea', { rows: 4, 'aria-label': `Ordered labels for ${column}` });
+  labels.value = state.labels || '';
+  labelHint.append(labels);
   const sync = () => {
     const next = {
       include: include.checked, objective: objective.value.trim(), type: type.value,
-      scaleMax: Number(scale.value) || 5, agreeAt: Number(agree.value) || undefined, reverse: reverse.checked, answer: answer.value
+      scaleMax: Number(scale.value) || 5, agreeAt: Number(agree.value) || undefined, reverse: reverse.checked, answer: answer.value, labels: labels.value
     };
     itemState.set(column, next);
-    const isScale = next.type === 'likert';
-    scale.disabled = !isScale; agree.disabled = !isScale; reverse.disabled = !isScale;
+    const textScale = next.type === 'text-scale';
+    labelHint.hidden = !textScale;
+    const isScale = next.type === 'likert' || textScale;
+    scale.disabled = next.type !== 'likert'; agree.disabled = !isScale; reverse.disabled = !isScale;
     answer.disabled = next.type !== 'knowledge';
   };
-  for (const input of [include, objective, type, scale, agree, reverse, answer]) input.addEventListener('input', sync);
+  for (const input of [include, objective, type, scale, agree, reverse, answer, labels]) {
+    input.addEventListener('input', sync);
+    input.addEventListener('change', sync);
+  }
   sync();
 
   const cell = (...children) => { const td = el('td'); td.append(...children); return td; };
   const name = el('td', { class: 'item-name' }, column);
-  row.append(cell(include), name, cell(objective), cell(type), cell(scale), cell(agree), cell(reverse), cell(answer));
+  row.append(cell(include), name, cell(objective), cell(type, labelHint), cell(scale), cell(agree), cell(reverse), cell(answer));
   return row;
 }
 
@@ -140,7 +149,7 @@ function objectiveList() {
 function config() {
   const items = [...itemState.entries()]
     .filter(([column, state]) => state.include && [...els.items.querySelectorAll('.item-name')].some((td) => td.textContent === column))
-    .map(([column, state]) => ({ column, objective: state.objective || 'Unassigned', type: state.type, scaleMax: state.scaleMax, agreeAt: state.agreeAt, reverse: state.reverse, answer: state.answer }));
+    .map(([column, state]) => ({ column, objective: state.objective || 'Unassigned', type: state.type, scaleMax: state.scaleMax, agreeAt: state.agreeAt, reverse: state.reverse, answer: state.answer, labels: state.labels }));
   return { idColumn: els.idColumn.value, items, objectives: objectiveList(), matchedOnly: els.matchedOnly.checked };
 }
 
@@ -245,6 +254,8 @@ els.analyzeBtn.addEventListener('click', () => {
     track('tool_success', { mode: 'analyze', success: lastResult.counts.matched > 0 || !cfg.matchedOnly });
     els.results.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (error) {
+    lastResult = null;
+    els.results.hidden = true;
     setStatus(error.message, true);
   }
 });

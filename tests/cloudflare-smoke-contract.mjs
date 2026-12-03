@@ -10,7 +10,7 @@ const outputContract = fs.readFileSync(new URL('../scripts/enforce-production-ou
 const themeToggle = fs.readFileSync(new URL('../src/theme-toggle.mjs', import.meta.url), 'utf8');
 const redirects = fs.readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8');
 
-assert.match(workflow, /wrangler@4\.114\.0 pages deploy/);
+assert.match(workflow, /wrangler@4\.170\.0 pages deploy/);
 assert.match(workflow, /--commit-hash "\$GITHUB_SHA"/);
 assert.match(workflow, /node scripts\/enforce-production-output-contract\.mjs/);
 assert.match(workflow, /node scripts\/reconcile-cloudflare-production-hosts\.mjs/);

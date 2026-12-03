@@ -122,8 +122,6 @@
     .faq-item summary::after { content: '+'; color: var(--accent-text); font-size: 1.25rem; }
     .faq-item[open] summary::after { content: '\2212'; }
     .faq-item p { margin-top: 0.625rem; color: var(--text-secondary); line-height: 1.7; }
-    .related-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
-    .related-list a { color: var(--accent-text); text-decoration: none; }
     .tool-footer { margin-top: 3rem; padding: 1.5rem 1rem; border-top: 1px solid var(--border-default); text-align: center; color: #718096; font-size: 0.8rem; line-height: 1.8; }
     .tool-footer a { color: var(--accent-text); text-decoration: none; }
   </style>
@@ -240,13 +238,6 @@
         <details class="faq-item"><summary>Does a 100 score guarantee my page will appear in Google AI Overviews?</summary><p>No. This tool checks technical readiness signals only. Whether any specific page is cited by an AI answer engine also depends on relevance, ranking, and factors outside any single page's control.</p></details>
         <details class="faq-item"><summary>Why does this need to fetch the page on a server instead of in my browser?</summary><p>Browsers block cross-origin page reads for security (CORS), so a client-side script generally cannot read another site's raw HTML directly. Fetching it server-side is the only reliable way to read arbitrary public pages.</p></details>
         <details class="faq-item"><summary>What URLs are rejected?</summary><p>Non-http(s) URLs, localhost/internal hostnames, and private IP ranges are rejected outright, since scanning those would not test a real public page.</p></details>
-
-        <h2>Related SEO tools</h2>
-        <ul class="related-list">
-          <li> &mdash; build the JSON-LD this tool checks for.</li>
-          <li> &mdash; SEO, Open Graph and Twitter Card tags with live previews.</li>
-          <li> &mdash; control how crawlers access your site.</li>
-        </ul>
       </article>
 </main>
 

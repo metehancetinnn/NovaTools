@@ -26,7 +26,9 @@ for (const path of [
   '/blog/articles/understanding-json-web-tokens-structure-security', '/blog/articles/',
   '/categories/', '/categories/finance-tools.html', '/categories/security-tools',
   '/tools/dev/geo-compliance-inspector/', '/tools/finance/compound-interest/', '/tools/converters/unit-converter/',
-  '/tools/education/pre-post-results/', '/categories/developer-tools.html'
+  '/tools/education/pre-post-results/', '/categories/developer-tools.html',
+  '/ar/tools/dev/geo-compliance-inspector/', '/ar/categories/finance-tools.html',
+  '/finance/retirement/', '/finance/tax/details/', '/ar/tools/dev/json-formatter/details/'
 ]) assert.equal(isRetiredPath(path), false, `${path} must keep working`);
 
 const next = () => 'static';
@@ -52,6 +54,17 @@ for (const route of [...RETIRED_TOOL_PREFIXES, ...RETIRED_TOOL_ROUTES, ...PLACEH
   assert.equal(excluded(route), false, `${route} is excluded from Functions in public/_routes.json`);
 }
 assert.equal(routes.exclude.length + routes.include.length <= 100, true, 'Cloudflare allows at most 100 route rules');
+
+for (const path of ['/ar/tools/dev/json-formatter/', '/finance/tax/', '/ar/categories/data-tools.html']) {
+  assert.ok(!excluded(path) && routes.include.includes('/*'), `${path} must reach Pages Functions`);
+  const { onRequest } = await import(`../functions${path.replace(/\/$/, '')}.js`);
+  for (const method of ['GET', 'HEAD']) {
+    const response = await onRequest({ request: new Request(`https://mc-novatools.com${path}`, { method }), next });
+    assert.equal(response.status, 410, `${method} ${path}`);
+    assert.equal(response.headers.get('X-Robots-Tag'), 'noindex');
+    if (method === 'HEAD') assert.equal(await response.text(), '');
+  }
+}
 
 // Every page left is a certified tool: no 'currently unavailable' placeholders ship.
 {

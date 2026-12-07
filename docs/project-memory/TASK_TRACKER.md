@@ -1,8 +1,12 @@
 # NovaTools Task Tracker
 - [x] Configure `.agents/`, `docs/project-memory/` baseline.
 - [x] Product reset merged and deployed (PR #289); 410s verified in production 2026-12-02.
-- [x] Retire uncertified placeholder pages, empty hubs and unpublished article sources (D-016).
-- [ ] PR for D-016 merged and verified in production.
-- [ ] G-R0 interviews (owner).
-- [ ] Legal/tax advice before revenue (owner).
-- [ ] Decide on the blog-outline backlog pipeline.
+- [x] Retire uncertified placeholder pages, empty hubs and unpublished article sources (D-016, merged in PR #291 `6341a79c`).
+- [x] Clean dead header nav links (PR #292 `8a0ea614`) and focus Pre/Post school counseling & audit hardening (PR #293 `b9987e10`).
+- [x] Audit `origin/main` (`b9987e10`), `audit-dependencies.mjs`, `adsense-config.mjs`, `pre-post-core.mjs`, `tests/pre-post-results.mjs`, and `docs/research/global-niche-discovery/` epistemic flags (2026-12-08).
+- [ ] Review and merge `mission/audit-and-memory-sync` via PR into `main` (respecting `verify-main-pr-merge.mjs`), then verify production deploy & 410/200 smoke checks.
+- [ ] Verify production homepage prerender + Playwright E2E (`tests/e2e/pre-post-workflow.spec.mjs`, `tests/e2e/homepage-hero-search.spec.mjs`) in CI where `@playwright/test` is installed.
+- [ ] G-R0 interviews (0/10 done — owner) and GSC search demand baseline (`UNKNOWN`) before validating `GN-01`.
+- [ ] Legal/tax advice before any revenue or ads activation (Law 657 art. 28 / mali müşavir — D-014, owner).
+- [ ] Decide on the blog-outline backlog pipeline (`content/blog-outlines.json`, 8 outlines; D-016 open question).
+- [ ] Optional cleanup: assess 5 non-blocking ESLint warnings (`Analytics.mjs`, `adsense-config.mjs`, `locale-seo-normalizer.mjs`, `main.js`) and 28 non-blocking dev-only high npm advisories (`npm totals={"info":0,"low":6,"moderate":19,"high":28,"critical":0,"total":53}`).

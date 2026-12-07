@@ -12,7 +12,6 @@ import { initHomeSearch } from './js/home-search.js';
 import { initHeroMotion } from './js/hero-motion.js';
 import { buildIndex, recentItems, rememberTool, forgetRecentTools } from './js/tool-search.js';
 import blogPostsForSearch from './i18n/blog/en.json';
-import { getPopularThisWeek } from './components/engagement-widgets.mjs';
 import manifest from '../tools-manifest.json';
 import { canonicalToolPath, publicCertifiedTools, publicToolsByCategory } from './data/public-tools.mjs';
 
@@ -152,12 +151,6 @@ document.addEventListener('keydown', (event) => {
     if (menu && !menu.hidden) toggleMobileMenu();
   }
 });
-
-const popularTasks = [
-  { key: 'prePostResults', label: 'Pre/Post Results', slug: 'education/pre-post-results', icon: 'trending-up' },
-  { key: 'liveExchange', label: 'Live Exchange', slug: 'finance/live-exchange', icon: 'repeat' },
-  { key: 'mortgageCalculator', label: 'Mortgage Calculator', slug: 'finance/mortgage-refinance', icon: 'trending-up' }
-];
 
 // The homepage leads with one product: the Pre/Post Results Builder for school
 // counselors (decision D-013, docs/research/decision-log.md). The rest is a fixed,
